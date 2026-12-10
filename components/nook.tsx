@@ -58,6 +58,7 @@ import { useDemoProfile } from "@/lib/use-demo-profile";
 import { usePreferenceAccount } from "@/lib/use-preference-account";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { rankDemoVenues } from "@/lib/demo-preferences";
+import { withCrowdEstimate } from "@/lib/crowd-estimates";
 import { useVisitorBusyness } from "@/lib/use-visitor-busyness";
 import {
   withVisitorReports,
@@ -96,8 +97,12 @@ export default function Nook() {
   const [origin, setOrigin] = useState<UserLocation | null>(null);
   const [clock, setClock] = useState(0);
   useEffect(() => {
+    const initial = setTimeout(() => setClock(Date.now()), 0);
     const id = setInterval(() => setClock(Date.now()), 30000);
-    return () => clearInterval(id);
+    return () => {
+      clearTimeout(initial);
+      clearInterval(id);
+    };
   }, []);
   const [tab, setTab] = useState<Tab>("discover");
   const [query, setQuery] = useState("");
@@ -291,7 +296,8 @@ export default function Nook() {
         ? IMPORTED_VENUES
         : catalog.filter((v) => !v.is_demo);
     return source.map((original) => {
-      const v = withVisitorReports(original, crowdReports.reports);
+      const reported = withVisitorReports(original, crowdReports.reports);
+      const v = clock ? withCrowdEstimate(reported, new Date(clock)) : reported;
       // Never allow simulated observations to appear on real catalog rows.
       return v.busyness_source === "demo" ||
         (clock > 0 && currentCrowd(v, new Date(clock)) === null)
@@ -912,7 +918,7 @@ export default function Nook() {
                   </h2>
                   <p>
                     {tab === "saved"
-                      ? "Use the bookmark on any card. Saved places stay on this device in the demo."
+                      ? "Use the bookmark on any card. Saved places stay on this device."
                       : activeCount || query
                         ? "Try fewer filters or another area. Unknown attributes don’t count as a match."
                         : "No spaces in this view yet. Try moving the map or choosing another area."}

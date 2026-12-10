@@ -12,6 +12,7 @@ const reader =
   url && key
     ? createClient(url, key, {
         auth: {
+          storageKey: "nook.public-reports",
           persistSession: false,
           autoRefreshToken: false,
           detectSessionInUrl: false,

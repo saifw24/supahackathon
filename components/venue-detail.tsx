@@ -1,3 +1,4 @@
+import { isCrowdEstimate } from "@/lib/crowd-estimates";
 import { useState } from "react";
 import Image from "next/image";
 import { venuePhoto, venueGraphic } from "@/lib/venue-photos";
@@ -272,20 +273,23 @@ export default function VenueDetail({
             <h3>How busy is it?</h3>
             <div className="crowd-detail">
               <i style={{ background: crowdColor(score) }} />
-              <strong>{crowdLabel(score)}</strong>
+              <strong>
+                {crowdLabel(score)}
+                {isCrowdEstimate(v) ? " · Estimated" : ""}
+              </strong>
             </div>
             <p>
               {score === null
                 ? "No recent crowd information. Unknown does not mean quiet."
-                : v.busyness_source === "demo"
-                  ? "Simulated demonstration value. This is not live venue data."
+                : isCrowdEstimate(v)
+                  ? "Illustrative estimate. No current visitor report is available."
                   : v.busyness_source === "visitor_report"
                     ? `Based on ${v.busyness_report_count ?? 1} recent visitor report${v.busyness_report_count === 1 ? "" : "s"}. Self-reported, not a venue occupancy measurement.`
                     : `Source: ${v.busyness_source?.replace("_", " ")}.`}
             </p>
             {score !== null && v.busyness_observed_at && (
               <small>
-                Updated{" "}
+                {isCrowdEstimate(v) ? "Estimate refreshed" : "Updated"}{" "}
                 {new Date(v.busyness_observed_at).toLocaleTimeString("en-GB", {
                   hour: "2-digit",
                   minute: "2-digit",
@@ -409,14 +413,17 @@ export default function VenueDetail({
                           }
                         </span>
                         <span>
-                          {hours?.length
-                            ? hours
-                                .map(
-                                  (h) =>
-                                    `${h.opens.padStart(5, "0")}–${h.closes.padStart(5, "0")}`,
-                                )
-                                .join(", ")
-                            : "Closed"}
+                          {v.opening_days_known &&
+                          !v.opening_days_known.includes(day)
+                            ? "Not recorded"
+                            : hours?.length
+                              ? hours
+                                  .map(
+                                    (h) =>
+                                      `${h.opens.padStart(5, "0")}–${h.closes.padStart(5, "0")}`,
+                                  )
+                                  .join(", ")
+                              : "Closed"}
                         </span>
                       </div>
                     );
@@ -436,6 +443,14 @@ export default function VenueDetail({
           </section>
           <section className="detail-section source-section">
             <h3>Sources & details</h3>
+            {isCrowdEstimate(v) && (
+              <p>
+                Crowd estimates are simulated visual values, not measured
+                occupancy or a prediction from historical data. They refresh
+                every 15 minutes. Recent visitor reports take priority when
+                available.
+              </p>
+            )}
             <p>
               {v.is_demo
                 ? "Fictional dataset. No real venue policies or reviews are claimed."

@@ -32,11 +32,18 @@ export function withVisitorReports(
 ): Venue {
   if (venue.is_demo) return venue;
   const report = summaries.find((r) => r.venue_id === venue.id);
-  if (!report) return venue;
+  if (
+    !report ||
+    Date.parse(report.expires_at) <= Date.now() ||
+    Date.parse(report.observed_at) > Date.now()
+  )
+    return venue;
   // An existing current official observation takes precedence over visitor reports.
   if (
     venue.busyness_source &&
-    !["visitor_report", "demo"].includes(venue.busyness_source) &&
+    !["visitor_report", "demo", "illustrative_estimate"].includes(
+      venue.busyness_source,
+    ) &&
     currentCrowd(venue) !== null
   )
     return venue;

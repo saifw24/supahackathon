@@ -1,3 +1,4 @@
+import { isCrowdEstimate } from "@/lib/crowd-estimates";
 import Image from "next/image";
 import { venuePhoto, venueGraphic } from "@/lib/venue-photos";
 import { ArrowUpRight, X } from "lucide-react";
@@ -126,11 +127,14 @@ export default function Compare({
                     <span className="crowd-tag">
                       <i style={{ background: crowdColor(currentCrowd(v)) }} />
                       {crowdLabel(currentCrowd(v))}
+                      {isCrowdEstimate(v) ? " · Estimated" : ""}
                     </span>
                     <small>
-                      {v.busyness_source === "demo"
-                        ? "Simulated"
-                        : (v.busyness_source ?? "No current observation")}
+                      {isCrowdEstimate(v)
+                        ? "Illustrative estimate"
+                        : v.busyness_source === "visitor_report"
+                          ? "Visitor report"
+                          : "Current observation"}
                     </small>
                   </td>
                 ))}
@@ -139,9 +143,7 @@ export default function Compare({
                 <th>Source</th>
                 {venues.map((v) => (
                   <td key={v.id}>
-                    {v.is_demo ? (
-                      "Fictional demo"
-                    ) : v.source_url ? (
+                    {v.source_url ? (
                       <a href={v.source_url} target="_blank" rel="noreferrer">
                         Independent source <ArrowUpRight size={12} />
                       </a>

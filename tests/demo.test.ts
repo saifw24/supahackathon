@@ -12,7 +12,6 @@ import {
   directionsUrl,
   hasCoordinates,
   matches,
-  openingStatus,
   parseQuery,
 } from "../lib/discovery";
 import { DEMO_MODE } from "../lib/config";
@@ -55,18 +54,20 @@ test("valid preferences preserve university, selections and completion", () => {
   );
 });
 test("imports include both source tabs without duplicate venues", () => {
-  assert.equal(IMPORTED_VENUES.length, 134);
+  assert.equal(IMPORTED_VENUES.length, 202);
   assert.equal(
     IMPORTED_VENUES.filter((v) => v.reported?.university).length,
     51,
   );
-  assert.equal(new Set(IMPORTED_VENUES.map((v) => v.id)).size, 134);
-  assert.equal(IMPORTED_VENUES.filter(hasCoordinates).length, 114);
-  assert.equal(IMPORTED_VENUES.filter((v) => !hasCoordinates(v)).length, 20);
+  assert.equal(new Set(IMPORTED_VENUES.map((v) => v.id)).size, 202);
+  assert.equal(IMPORTED_VENUES.filter(hasCoordinates).length, 156);
+  assert.equal(IMPORTED_VENUES.filter((v) => !hasCoordinates(v)).length, 46);
   assert.ok(IMPORTED_VENUES.every((v) => !v.is_demo && v.verified_at === null));
 });
 test("missing positions stay unknown; postcode directions target the venue address", () => {
-  const missing = IMPORTED_VENUES.find((v) => v.name === "PROJECT68")!;
+  const missing = IMPORTED_VENUES.find(
+    (v) => v.name === "WeWork 8 Devonshire Square",
+  )!;
   assert.equal(missing.latitude, null);
   assert.equal(missing.longitude, null);
   assert.equal(hasCoordinates(missing), false);
@@ -83,14 +84,14 @@ test("conditional policies, prices and reported schedules do not become verified
   assert.equal(v.no_stated_limit, false);
   assert.equal(v.laptops_allowed, null);
   assert.match(v.reported!.time_limit ?? "", /suggested/);
-  assert.ok(
-    IMPORTED_VENUES.filter((v) => !v.official_source).every(
-      (v) =>
-        v.price === null &&
-        v.free_wifi === null &&
-        openingStatus(v) === "unknown",
-    ),
-  );
+  const library = IMPORTED_VENUES.find(
+    (v) => v.name === "Westminster Reference Library",
+  )!;
+  assert.equal(library.free_wifi, true);
+  assert.equal(library.free_entry, true);
+  assert.ok(library.opening_intervals?.length);
+  const unknown = IMPORTED_VENUES.find((v) => v.name === "PROJECT68")!;
+  assert.equal(unknown.opening_intervals, null);
 });
 test("Wi-Fi availability is distinct from confirmed-free Wi-Fi", () => {
   const v = IMPORTED_VENUES[0];

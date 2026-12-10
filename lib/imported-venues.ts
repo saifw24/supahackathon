@@ -23,6 +23,9 @@ export const IMPORTED_VENUES: Venue[] = (rows as Venue[]).map((v) => {
   return {
     ...v,
     ...extra.fields,
+    ...(extra.fields.opening_intervals
+      ? { opening_days_known: undefined }
+      : {}),
     ...position,
     ...(position ? { coordinate_precision: "postcode" as const } : {}),
     official_details: extra.details,

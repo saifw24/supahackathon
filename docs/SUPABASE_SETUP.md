@@ -112,3 +112,11 @@ Migration `202612100005_visitor_busyness.sql` is already installed in `team supa
 Visitors read summaries without signing in. To submit they sign in with a confirmed email and confirm they are at the venue. Reports expire after 30 minutes. No visitor coordinates are sent. SQL permission, rate-limit and expiry checks are in `supabase/checks/visitor-busyness.sql`; they roll back their fixtures. No fake reports were left behind.
 
 Only the authorized project host is accepted by the application clients; localhost fixtures are allowed outside production. No provider CLI or account list is needed.
+
+## Updated master list (current)
+
+Migration `202612100006_venue_catalog.sql` and `venues-master-v2.sql` have now been applied in the verified team supa / supahackathon project. Do not paste migration 006 again. There are 202 rows, including 51 university libraries, with all original 134 IDs preserved. `venues-master-v2.sql` can be rerun safely to update its fixed IDs; it does not modify accounts or visitor reports.
+
+The original 134-row count/paste order above documents the first transfer. For a fresh project, follow the schema migrations, then use migration 006 and the master upsert for the current catalogue. Keep browser-first mode and the existing public environment variables. The app bundle must be pushed/redeployed to expose the new catalogue.
+
+Crowd estimates are generated in the browser, labelled Estimated and not stored as observed busyness. No paid API is used.

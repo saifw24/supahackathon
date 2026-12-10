@@ -16,7 +16,8 @@ export function venuePhoto(venue: Venue): VenuePhoto | undefined {
 export function venueGraphic(v: Venue) {
   return v.category === "Library"
     ? "/venue-library.svg"
-    : v.category === "Café" || /caf[eé]/i.test(v.reported?.category ?? "")
+    : v.category === "Café" ||
+        /caf[eé]/i.test(`${v.reported?.category ?? ""} ${v.name}`)
       ? "/venue-cafe.svg"
       : "/venue-space.svg";
 }

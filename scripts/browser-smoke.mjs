@@ -108,7 +108,7 @@ try {
   );
   await page.getByRole("button", { name: "Keep exploring" }).click();
   await page.reload();
-  await waitCards(page, 134);
+  await waitCards(page, 202);
   assert.equal(await page.getByRole("dialog").count(), 0);
   assert.equal(
     await page
@@ -123,11 +123,22 @@ try {
     /Geist/,
   );
   await page.locator(".nook-marker").first().waitFor();
-  assert.equal(await page.locator(".nook-marker").count(), 114);
+  assert.equal(await page.locator(".nook-marker").count(), 156);
   await page.waitForTimeout(1200);
   assert.equal(await page.locator(".tile-warning").count(), 0);
+  await page.waitForFunction(
+    () =>
+      document.querySelectorAll(".crowd-tag").length === 202 &&
+      [...document.querySelectorAll(".crowd-tag")].every((el) =>
+        el.textContent.includes("Estimated"),
+      ),
+  );
+  assert.ok(!/\bdemo\b/i.test(await page.locator("body").innerText()));
+  await page.getByRole("button", { name: "Busyness", exact: true }).click();
+  assert.match(await page.locator(".map-legend").innerText(), /202 estimates/);
+  await page.getByRole("button", { name: "Places", exact: true }).click();
   await capture(page, "desktop");
-  assert.equal(await page.locator(".marker-icon svg").count(), 114);
+  assert.equal(await page.locator(".marker-icon svg").count(), 156);
   await page
     .getByRole("button", { name: "Use my location", exact: true })
     .click();
@@ -166,7 +177,7 @@ try {
   );
   assert.match(await page.locator(".venue-card").first().innerText(), /Soho/);
   await page.getByRole("button", { name: "Discover", exact: true }).click();
-  await waitCards(page, 134);
+  await waitCards(page, 202);
   const input = page.getByRole("textbox", {
     name: "Search venues, areas, or what you need",
   });
@@ -183,7 +194,7 @@ try {
   await input.fill("cafés with free wifi");
   await waitCards(page, 4);
   await page.getByRole("button", { name: "Reset", exact: true }).click();
-  await waitCards(page, 134);
+  await waitCards(page, 202);
   await input.fill("unicorn");
   await waitCards(page, 0);
   assert.match(
@@ -193,7 +204,7 @@ try {
   await page
     .getByRole("button", { name: "Clear filters", exact: true })
     .click();
-  await waitCards(page, 134);
+  await waitCards(page, 202);
   await page.locator(".venue-card").first().hover();
   await page.waitForFunction(
     () => document.querySelectorAll(".marker-selected").length === 1,
@@ -221,7 +232,7 @@ try {
     .getByRole("button", { name: "Save Bloomsbury Coffee House", exact: true })
     .click();
   await page.reload();
-  await waitCards(page, 134);
+  await waitCards(page, 202);
   await page
     .getByRole("button", { name: /^Saved/ })
     .first()
@@ -233,7 +244,7 @@ try {
   );
   assert.equal(await page.getByRole("dialog").count(), 0);
   await page.getByRole("button", { name: "Discover", exact: true }).click();
-  await waitCards(page, 134);
+  await waitCards(page, 202);
   await page
     .getByRole("button", {
       name: "Compare Bloomsbury Coffee House",
@@ -275,7 +286,7 @@ try {
   );
   assert.equal(await page.getByText("Elm & Ink", { exact: true }).count(), 0);
   await page.getByRole("button", { name: "Cafés", exact: true }).click();
-  await waitCards(page, 72);
+  await waitCards(page, 93);
   for (const name of [
     "Santander Work Cafe Triton Square",
     "Santander Work Cafe Cheapside",
@@ -290,7 +301,7 @@ try {
     );
   }
   await page.getByRole("button", { name: "Reset", exact: true }).click();
-  await waitCards(page, 134);
+  await waitCards(page, 202);
   await page
     .getByRole("button", { name: "View Qima Cafe", exact: true })
     .click();
@@ -305,6 +316,11 @@ try {
     /21 Warren Street, London W1T 5LT/,
   );
   await page.getByRole("button", { name: "Close venue details" }).click();
+  await page.getByRole('button',{name:'View Westminster Reference Library',exact:true}).click();
+  assert.match(await page.getByRole('dialog').innerText(),/10:00–20:00/);
+  assert.match(await page.getByRole('dialog').innerText(),/Free Wi-Fi/);
+  assert.match(await page.getByRole('dialog').innerText(),/Estimated/);
+  await page.getByRole('button',{name:'Close venue details'}).click();
   const geoContext = await browser.newContext({
     viewport: { width: 1440, height: 1000 },
     geolocation: { latitude: 51.5198, longitude: -0.1348, accuracy: 15 },
@@ -318,7 +334,7 @@ try {
   );
   const geoPage = await geoContext.newPage();
   await geoPage.goto(base);
-  await waitCards(geoPage, 134);
+  await waitCards(geoPage, 202);
   await geoPage
     .getByRole("button", { name: "Use my location", exact: true })
     .click();
@@ -360,7 +376,7 @@ try {
   await phone.getByRole("dialog").waitFor();
   await capture(phone, "mobile-onboarding");
   await phone.getByRole("button", { name: "Close preferences" }).click();
-  await waitCards(phone, 134);
+  await waitCards(phone, 202);
   await capture(phone, "mobile-list");
   await phone.getByRole("button", { name: /Show map/ }).click();
   await phone.waitForTimeout(500);
@@ -405,7 +421,7 @@ try {
     "No Supabase or other unapproved network requests",
   );
   console.log(
-    "PASS: first-visit preferences, reload/edit/ranking, university access, local bookmarks, 134 imports, 114 map pins, Geist/tagline, comparison, café coverage, street labels, geolocation and desktop/mobile layouts. No Supabase connections.",
+    "PASS: first-visit preferences, reload/edit/ranking, university access, local bookmarks, 202 imports, 156 map pins, Geist/tagline, comparison, café coverage, street labels, geolocation and desktop/mobile layouts. No Supabase connections.",
   );
 } catch (error) {
   if (debugPage && !debugPage.isClosed()) await capture(debugPage, "failure");

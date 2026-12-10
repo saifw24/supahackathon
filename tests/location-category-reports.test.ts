@@ -17,12 +17,14 @@ import { allowedSupabaseUrl } from "../lib/supabase-target";
 import { DEMO_VENUES } from "./fixtures/venues";
 test("café filter includes every source café, including all mixed work cafés", () => {
   const expected = IMPORTED_VENUES.filter(
-    (v) => v.category === "Café" || /caf[eé]/i.test(v.reported?.category ?? ""),
+    (v) =>
+      v.category === "Café" ||
+      /caf[eé]/i.test(`${v.reported?.category ?? ""} ${v.name}`),
   );
   const actual = IMPORTED_VENUES.filter((v) =>
     matches(v, { ...EMPTY_FILTERS, category: "Café" }),
   );
-  assert.equal(expected.length, 72);
+  assert.equal(expected.length, 93);
   assert.deepEqual(
     new Set(actual.map((v) => v.id)),
     new Set(expected.map((v) => v.id)),
@@ -44,7 +46,7 @@ test("nearest sort uses location and leaves unmapped venues at the end without i
   const ds = ranked.map((v) => venueDistance(v, origin));
   assert.ok(ds.every((d, i) => !i || d >= ds[i - 1]));
   assert.equal(ds.at(-1), Infinity);
-  assert.equal(IMPORTED_VENUES.length, 134);
+  assert.equal(IMPORTED_VENUES.length, 202);
 });
 test("visitor summaries validate timestamps/counts and never contaminate fictional venues", () => {
   const now = Date.now();

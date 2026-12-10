@@ -27,7 +27,7 @@ Webpack is selected explicitly for predictable local builds. Anonymous browsing 
 
 ## Your supplied records
 
-The demo includes **134 records**: the original 83 venue CSV rows, plus the 51 entries from the Excel workbook's **University libraries** tab. The workbook's Venues tab has not been added again. Original source wording is retained in `data/venues-source.csv` and `data/libraries-source.csv`; prepared records are in `data/venues.json`.
+The app includes **202 real venues** from the updated master workbook, including **51 university libraries**. All 134 existing venue IDs are preserved and 68 new venues are added. Original workbook fields are retained in `data/venues-master-v2-source.json`, with prepared rows in `data/venues.json`. The library institution mappings from the original workbook remain intact.
 
 All records remain **unverified reports**. Some sources are old, undated, conditional or contradictory. “Official” in the workbook is preserved as source wording, not treated as verification performed by this build. Conditional laptop permissions are not converted into unrestricted permission. Wi-Fi being reported does not imply free Wi-Fi. Coffee prices do not become invented budget tiers. Reported opening text is shown in detail, but is not used to claim a place is open now.
 
@@ -47,11 +47,11 @@ Search understands categories, London neighbourhoods, UCL→Bloomsbury, noise, l
 
 Wi-Fi availability and confirmed-free Wi-Fi are separate facets. Noise and loud music are separate. Stays distinguish unknown, no stated limit and a stated duration. Independent regular opening intervals use Europe/London and DST; missing schedules remain unknown. Imported reports do not have verified schedules.
 
-Visitor busyness is free to read without an account. Signed-in visitors with a confirmed email can report how busy a venue feels, confirming they are there now. Reports expire after 30 minutes; summaries use each visitor’s latest report, refresh every minute and never disclose account IDs or precise visitor location. Reporting is limited to one per minute and 20 per hour. No paid crowd API is used. Fictional venue and crowd controls have been removed.
+Visitor busyness is free to read without an account. Signed-in visitors with a confirmed email can report how busy a venue feels, confirming they are there now. Reports expire after 30 minutes; summaries use each visitor’s latest report, refresh every minute and never disclose account IDs or precise visitor location. Reporting is limited to one per minute and 20 per hour. No paid crowd API is used. Venues without a current observation show an illustrative crowd estimate, labelled Estimated. Values are generated locally for the visual interface, refresh every 15 minutes, never earn verified recommendation points and are never inserted as observations in Supabase. Recent visitor reports take priority. Fictional venues and crowd controls have been removed.
 
 ## Map and design
 
-The interface uses locally bundled Geist throughout, with the original warm palette and no “A little space. A better day.” tagline. The local minimal map style is a derivative of [OpenFreeMap Positron](https://github.com/hyperknot/openfreemap-styles/tree/main/styles/positron). It removes buildings, railways, road casings, shields and road labels; minor streets appear only at close zoom. Subdued land, water, parks and district labels keep the venue data in focus. Map labels use the locally bundled Geist font too.
+The interface uses locally bundled Geist throughout, with the original warm palette and no “A little space. A better day.” tagline. The local minimal map style is a derivative of [OpenFreeMap Positron](https://github.com/hyperknot/openfreemap-styles/tree/main/styles/positron). It removes buildings, railways, road casings and shields, while retaining street names and restrained minor streets at neighbourhood zoom. Subdued land, water, parks and district labels keep the venue data in focus. Map labels use the locally bundled Geist font too.
 
 [OpenFreeMap](https://openfreemap.org/quick_start/) supplies public OpenMapTiles-schema vector tiles using OpenStreetMap data, with visible attribution. Its [terms](https://openfreemap.org/tos/) and best-effort availability apply. Override `NEXT_PUBLIC_MAP_STYLE_URL` for another licensed MapLibre style if needed. No Google Places content appears on this map. Original local interior illustrations remain placeholders, not venue photographs.
 
@@ -99,3 +99,9 @@ npm run test:sync
 
 The dummy key and localhost URL are test-only. No auth/database server is started; every fixture response is fulfilled by the browser test. Follow [the manual setup guide](docs/SUPABASE_SETUP.md) for real sign-in.
 # supahackathon
+
+## Master workbook update
+
+Migration 006 and `supabase/venues-master-v2.sql` have been applied to the authorized Nook project. There are 202 records with no duplicate names, and 155 positions in the source import. The app applies the previously checked Host Café address overlay for 156 map pins; 46 venues remain list-only. Coordinates are approximate postcode positions. Unavailable facts remain unknown. Straightforward reported opening schedules are parsed for filtering; days absent from a partial schedule remain unknown, rather than being labelled closed.
+
+The source importer is `python3 scripts/import-master-venues.py`. Its optional `--geocode` flag uses only free public Postcodes.io. The generated SQL contains code only. Do not run the old source importer to replace the updated catalogue.

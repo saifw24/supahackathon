@@ -3,6 +3,9 @@ Does not connect to Supabase. --geocode uses only public Postcodes.io.
 """
 import argparse,json,re,uuid,urllib.request
 from pathlib import Path
+import importlib.util
+hours_spec=importlib.util.spec_from_file_location("reported_hours",Path(__file__).resolve().parent/"reported-hours.py")
+hours_module=importlib.util.module_from_spec(hours_spec);hours_spec.loader.exec_module(hours_module)
 root=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser();parser.add_argument('--geocode',action='store_true');args=parser.parse_args()
 source=json.loads((root/'data/venues-master-v2-source.json').read_text());rows=source['rows']
@@ -38,6 +41,7 @@ for i,original in enumerate(rows):
  wifi=r['wifi'].lower();laptops=r['laptops'].lower();noise=r['noise'].lower()
  v={'id':venue_id,'name':name,'category':category,'area':area,'address':address,'latitude':pos['latitude'] if pos else None,'longitude':pos['longitude'] if pos else None,'coordinate_precision':'postcode' if pos else 'unknown','coordinate_source':'https://api.postcodes.io/postcodes/'+postcode.replace(' ','') if pos else None,'price':len(price_text) if re.fullmatch('£{1,3}',price_text) else None,'free_entry':True if free else None,'noise':noise if noise in ['quiet','moderate','lively'] else None,'loud_music':None,'laptops_allowed':True if laptops=='yes' else False if laptops=='no' else None,'wifi_available':True if wifi.startswith('yes') else False if wifi=='no' else None,'free_wifi':True if wifi.startswith('yes') and re.search(r'\bfree\b',wifi) else False if wifi=='no' else None,'stay_minutes':None,'no_stated_limit':r['time_limit'].lower()=='no time limit','access':access or 'university' if is_uni else access,'university_id':meta.get('university_id') if is_uni else None,'study_notes':r['notes'] if known(r['notes']) else 'Check with the venue for current study and laptop arrangements.','source_urls':urls(r),'source_url':urls(r)[0] if urls(r) else None,'verified_at':None,'opening_intervals':None,'google_place_id':None,'is_demo':False,'image_variant':i%6,'reported':r,'recommendation_block':meta.get('recommendation_block')}
  if is_uni and not v['university_id']:raise ValueError('Missing institution: '+name)
+ v["opening_intervals"],v["opening_days_known"]=hours_module.parse_hours(r["hours_as_reported"])
  venues.append(v)
  registry[name]={**meta,'id':venue_id}
 assert len(venues)==202 and len({v['id'] for v in venues})==202

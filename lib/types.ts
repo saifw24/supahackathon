@@ -60,6 +60,7 @@ export interface Venue {
   study_notes: string;
   source_url: string | null;
   verified_at: string | null;
+  opening_days_known?: number[] | null;
   opening_intervals: OpeningInterval[] | null;
   google_place_id: string | null;
   is_demo: boolean;

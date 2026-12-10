@@ -13,6 +13,8 @@ import {
   VolumeX,
   Wifi,
 } from "lucide-react";
+import { venueFact } from "@/lib/venue-facts";
+import { isCrowdEstimate } from "@/lib/crowd-estimates";
 import { Venue } from "@/lib/types";
 import {
   ACCESS_LABELS,
@@ -100,7 +102,7 @@ export default function VenueCard({
                 <Volume1 size={13} />
               )}{" "}
               {v.noise === null
-                ? "Noise unknown"
+                ? venueFact(v, "noise") || "Noise unknown"
                 : v.noise === "moderate"
                   ? "Background buzz"
                   : v.noise.charAt(0).toUpperCase() + v.noise.slice(1)}
@@ -126,13 +128,14 @@ export default function VenueCard({
                   : "Laptops welcome"
                 : v.laptops_allowed === false
                   ? "No laptops"
-                  : "Laptops unknown"}
+                  : venueFact(v, "laptops") || "Laptops unknown"}
             </span>
           </div>
           <div className="card-bottom">
             <span className="crowd-tag">
               <i style={{ background: crowdColor(score) }} />
               {crowdLabel(score)}
+              {isCrowdEstimate(v) ? " · Estimated" : ""}
               {score !== null && v.busyness_source === "visitor_report"
                 ? " · Visitor report"
                 : ""}
@@ -142,7 +145,9 @@ export default function VenueCard({
                 ? "Open · regular hours"
                 : open === "closed"
                   ? "Closed · regular hours"
-                  : "Hours unknown"}
+                  : venueFact(v, "hours_as_reported")
+                    ? "See reported hours"
+                    : "Hours unknown"}
             </span>
           </div>
         </div>

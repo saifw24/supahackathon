@@ -1,3 +1,4 @@
+import { venueFact } from "./venue-facts";
 import { AREAS, EMPTY_FILTERS, Filters, Preferences, Venue } from "./types";
 export function parseQuery(query: string): {
   filters: Filters;
@@ -144,6 +145,8 @@ export function openingStatus(
   const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(
     part("weekday"),
   );
+  if (v.opening_days_known && !v.opening_days_known.includes(day))
+    return "unknown";
   const mins = Number(part("hour")) * 60 + Number(part("minute"));
   return v.opening_intervals.some(
     (i) =>
@@ -158,7 +161,10 @@ function toMinutes(time: string) {
 }
 export function hasCategory(v: Venue, category: string) {
   if (v.category === category) return true;
-  return category === "Café" && /caf[eé]/i.test(v.reported?.category ?? "");
+  return (
+    category === "Café" &&
+    /caf[eé]/i.test(`${v.reported?.category ?? ""} ${v.name}`)
+  );
 }
 export type UserLocation = {
   latitude: number;
@@ -220,14 +226,14 @@ export function stayLabel(v: Venue) {
     ? "No stated limit"
     : v.stay_minutes
       ? `${v.stay_minutes % 60 === 0 ? v.stay_minutes / 60 : v.stay_minutes} ${v.stay_minutes % 60 === 0 ? "hour" : "minute"} stay`
-      : "Stay limit unknown";
+      : venueFact(v, "time_limit") || "Stay limit unknown";
 }
 export function priceLabel(v: Venue) {
   return v.free_entry
     ? "Free entry"
     : v.price
       ? "£".repeat(v.price)
-      : "Price unknown";
+      : venueFact(v, "price_note") || "Price unknown";
 }
 export const ACCESS_LABELS = {
   public: "Public access",
@@ -261,7 +267,7 @@ export function matchReasons(v: Venue, p: Preferences) {
     p.prefer_uncrowded &&
     crowd !== null &&
     crowd <= 33 &&
-    v.busyness_source !== "demo"
+    !["demo", "illustrative_estimate"].includes(v.busyness_source || "")
   )
     r.push(
       v.busyness_source === "visitor_report"

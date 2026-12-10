@@ -60,7 +60,7 @@ export function preferenceScore(v: Venue, p: Preferences): number {
     p.prefer_uncrowded &&
     crowd !== null &&
     crowd <= 33 &&
-    v.busyness_source !== "demo"
+    !["demo", "illustrative_estimate"].includes(v.busyness_source || "")
   )
     score += 5;
   return score;

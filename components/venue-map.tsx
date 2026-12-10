@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { Map as MapLibreMap, Marker, GeoJSONSource } from "maplibre-gl";
+import { isCrowdEstimate } from "@/lib/crowd-estimates";
 import { Layers2, LocateFixed, Minus, Plus } from "lucide-react";
 import type { Bounds, Venue } from "@/lib/types";
 import {
@@ -173,7 +174,7 @@ export default function VenueMap({
           "marker-selected",
           v.id === latest.current.selected || v.id === latest.current.hovered,
         );
-        button.title = v.name;
+        button.title = `${v.name}${isCrowdEstimate(v) ? " · Estimated crowd level" : ""}`;
         button.setAttribute("aria-label", `View ${v.name} on map`);
         button.style.setProperty("--pin-color", crowdColor(currentCrowd(v)));
         button.dataset.venueId = v.id;
@@ -379,8 +380,13 @@ export default function VenueMap({
         </div>
         {heat && (
           <small>
-            {venues.filter((v) => currentCrowd(v) !== null).length} current
-            observations · Relative venue busyness, not street population.
+            {
+              venues.filter(
+                (v) => currentCrowd(v) !== null && !isCrowdEstimate(v),
+              ).length
+            }{" "}
+            recent reports · {venues.filter(isCrowdEstimate).length} estimates.
+            Estimates are illustrative, not measured occupancy.
           </small>
         )}
       </div>
