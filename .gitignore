@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.env*
+!.env.example
+*.tsbuildinfo
+test-results/
+playwright-report/
+
+# Generated from locked dependencies by prepare-assets.mjs
+public/maplibre-worker.mjs
+public/fonts/Geist-Variable.woff2
+
+.next-auth-test/
+.env.example

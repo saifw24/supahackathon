@@ -1,0 +1,635 @@
+{
+  "provider": "Postcodes.io / ONS Postcode Directory",
+  "source_url": "https://postcodes.io/docs/licences/",
+  "looked_up_on": "2026-12-10",
+  "precision": "postcode centroid, not venue entrance",
+  "attribution": "Contains Ordnance Survey data © Crown copyright and database right 2025. Contains Royal Mail data © Royal Mail copyright and database right 2025. Contains National Statistics data © Crown copyright and database right 2025.",
+  "results": {
+    "E1 6LA": {
+      "postcode": "E1 6LA",
+      "latitude": 51.524203,
+      "longitude": -0.073614,
+      "quality": 1
+    },
+    "E2 9DY": {
+      "postcode": "E2 9DY",
+      "latitude": 51.532208,
+      "longitude": -0.060645,
+      "quality": 1
+    },
+    "E8 1BG": {
+      "postcode": "E8 1BG",
+      "latitude": 51.545704,
+      "longitude": -0.061586,
+      "quality": 1
+    },
+    "E8 1FT": {
+      "postcode": "E8 1FT",
+      "latitude": 51.548969,
+      "longitude": -0.054596,
+      "quality": 1
+    },
+    "E8 4QG": null,
+    "EC1N 7TE": {
+      "postcode": "EC1N 7TE",
+      "latitude": 51.519968,
+      "longitude": -0.109569,
+      "quality": 1
+    },
+    "EC1R 3BL": {
+      "postcode": "EC1R 3BL",
+      "latitude": 51.523314,
+      "longitude": -0.107946,
+      "quality": 1
+    },
+    "EC2A 3QP": {
+      "postcode": "EC2A 3QP",
+      "latitude": 51.526003,
+      "longitude": -0.080847,
+      "quality": 1
+    },
+    "EC2A 4AQ": {
+      "postcode": "EC2A 4AQ",
+      "latitude": 51.524641,
+      "longitude": -0.087146,
+      "quality": 1
+    },
+    "EC2V 6AZ": {
+      "postcode": "EC2V 6AZ",
+      "latitude": 51.513749,
+      "longitude": -0.092575,
+      "quality": 1
+    },
+    "EC2Y 8DS": {
+      "postcode": "EC2Y 8DS",
+      "latitude": 51.519961,
+      "longitude": -0.094103,
+      "quality": 1
+    },
+    "EC4M 7DR": {
+      "postcode": "EC4M 7DR",
+      "latitude": 51.513924,
+      "longitude": -0.101158,
+      "quality": 1
+    },
+    "EC4M 7DX": {
+      "postcode": "EC4M 7DX",
+      "latitude": 51.514603,
+      "longitude": -0.098636,
+      "quality": 1
+    },
+    "EC4V 4BJ": {
+      "postcode": "EC4V 4BJ",
+      "latitude": 51.512038,
+      "longitude": -0.097431,
+      "quality": 1
+    },
+    "N1 5JX": {
+      "postcode": "N1 5JX",
+      "latitude": 51.534923,
+      "longitude": -0.081308,
+      "quality": 1
+    },
+    "N1 5SY": {
+      "postcode": "N1 5SY",
+      "latitude": 51.537933,
+      "longitude": -0.079537,
+      "quality": 1
+    },
+    "N1 7SU": {
+      "postcode": "N1 7SU",
+      "latitude": 51.528932,
+      "longitude": -0.088394,
+      "quality": 1
+    },
+    "N1 8EA": {
+      "postcode": "N1 8EA",
+      "latitude": 51.534984,
+      "longitude": -0.103886,
+      "quality": 1
+    },
+    "N1 9DP": {
+      "postcode": "N1 9DP",
+      "latitude": 51.532374,
+      "longitude": -0.119926,
+      "quality": 1
+    },
+    "N15 4GL": {
+      "postcode": "N15 4GL",
+      "latitude": 51.587009,
+      "longitude": -0.079779,
+      "quality": 1
+    },
+    "N15 5AA": {
+      "postcode": "N15 5AA",
+      "latitude": 51.585282,
+      "longitude": -0.078106,
+      "quality": 1
+    },
+    "N1C 4AA": {
+      "postcode": "N1C 4AA",
+      "latitude": 51.536141,
+      "longitude": -0.124919,
+      "quality": 1
+    },
+    "N4 2JF": {
+      "postcode": "N4 2JF",
+      "latitude": 51.56408,
+      "longitude": -0.103036,
+      "quality": 1
+    },
+    "NW1 2BE": {
+      "postcode": "NW1 2BE",
+      "latitude": 51.525898,
+      "longitude": -0.133918,
+      "quality": 1
+    },
+    "NW1 2DB": {
+      "postcode": "NW1 2DB",
+      "latitude": 51.529987,
+      "longitude": -0.126989,
+      "quality": 1
+    },
+    "NW1 3AN": {
+      "postcode": "NW1 3AN",
+      "latitude": 51.524889,
+      "longitude": -0.140057,
+      "quality": 1
+    },
+    "SE1 8XX": {
+      "postcode": "SE1 8XX",
+      "latitude": 51.505768,
+      "longitude": -0.1168,
+      "quality": 1
+    },
+    "SE10 9BF": {
+      "postcode": "SE10 9BF",
+      "latitude": 51.481314,
+      "longitude": -0.009445,
+      "quality": 1
+    },
+    "SE21 8EN": {
+      "postcode": "SE21 8EN",
+      "latitude": 51.433118,
+      "longitude": -0.094727,
+      "quality": 1
+    },
+    "SE23 1DY": {
+      "postcode": "SE23 1DY",
+      "latitude": 51.449427,
+      "longitude": -0.043143,
+      "quality": 1
+    },
+    "SE5 8QU": {
+      "postcode": "SE5 8QU",
+      "latitude": 51.473837,
+      "longitude": -0.091375,
+      "quality": 1
+    },
+    "SE5 8QZ": {
+      "postcode": "SE5 8QZ",
+      "latitude": 51.473561,
+      "longitude": -0.088737,
+      "quality": 1
+    },
+    "SW17 9NG": {
+      "postcode": "SW17 9NG",
+      "latitude": 51.425713,
+      "longitude": -0.165476,
+      "quality": 1
+    },
+    "SW18 4HN": {
+      "postcode": "SW18 4HN",
+      "latitude": 51.439538,
+      "longitude": -0.187067,
+      "quality": 1
+    },
+    "SW1W 9RP": {
+      "postcode": "SW1W 9RP",
+      "latitude": 51.492947,
+      "longitude": -0.149742,
+      "quality": 1
+    },
+    "SW2 1AA": {
+      "postcode": "SW2 1AA",
+      "latitude": 51.454694,
+      "longitude": -0.119305,
+      "quality": 1
+    },
+    "SW3 3TW": {
+      "postcode": "SW3 3TW",
+      "latitude": 51.488234,
+      "longitude": -0.16801,
+      "quality": 1
+    },
+    "W11 3JE": {
+      "postcode": "W11 3JE",
+      "latitude": 51.509764,
+      "longitude": -0.193648,
+      "quality": 1
+    },
+    "W1B 2EZ": {
+      "postcode": "W1B 2EZ",
+      "latitude": 51.515961,
+      "longitude": -0.142453,
+      "quality": 1
+    },
+    "W1B 3DG": {
+      "postcode": "W1B 3DG",
+      "latitude": 51.517655,
+      "longitude": -0.142629,
+      "quality": 1
+    },
+    "W1D 3SE": {
+      "postcode": "W1D 3SE",
+      "latitude": 51.513423,
+      "longitude": -0.132684,
+      "quality": 1
+    },
+    "W1F 9RP": {
+      "postcode": "W1F 9RP",
+      "latitude": 51.512146,
+      "longitude": -0.138342,
+      "quality": 1
+    },
+    "W1F 9UB": {
+      "postcode": "W1F 9UB",
+      "latitude": 51.510752,
+      "longitude": -0.137203,
+      "quality": 1
+    },
+    "W1K 6TF": {
+      "postcode": "W1K 6TF",
+      "latitude": 51.513106,
+      "longitude": -0.152427,
+      "quality": 1
+    },
+    "W1K 9AN": null,
+    "W1T 1BJ": {
+      "postcode": "W1T 1BJ",
+      "latitude": 51.517527,
+      "longitude": -0.131752,
+      "quality": 1
+    },
+    "W1T 1SN": {
+      "postcode": "W1T 1SN",
+      "latitude": 51.518969,
+      "longitude": -0.135931,
+      "quality": 1
+    },
+    "W1T 2NR": {
+      "postcode": "W1T 2NR",
+      "latitude": 51.519575,
+      "longitude": -0.135603,
+      "quality": 1
+    },
+    "W1T 3EB": {
+      "postcode": "W1T 3EB",
+      "latitude": 51.518594,
+      "longitude": -0.136667,
+      "quality": 1
+    },
+    "W1T 3JH": {
+      "postcode": "W1T 3JH",
+      "latitude": 51.51798,
+      "longitude": -0.138739,
+      "quality": 1
+    },
+    "W1T 3LY": {
+      "postcode": "W1T 3LY",
+      "latitude": 51.518605,
+      "longitude": -0.137358,
+      "quality": 1
+    },
+    "W1T 3QQ": {
+      "postcode": "W1T 3QQ",
+      "latitude": 51.516965,
+      "longitude": -0.137728,
+      "quality": 1
+    },
+    "W1T 5DP": {
+      "postcode": "W1T 5DP",
+      "latitude": 51.52344,
+      "longitude": -0.138285,
+      "quality": 1
+    },
+    "W1T 5LX": {
+      "postcode": "W1T 5LX",
+      "latitude": 51.523818,
+      "longitude": -0.140576,
+      "quality": 1
+    },
+    "W1W 6DT": {
+      "postcode": "W1W 6DT",
+      "latitude": 51.51939,
+      "longitude": -0.140367,
+      "quality": 1
+    },
+    "W1W 6DY": {
+      "postcode": "W1W 6DY",
+      "latitude": 51.519233,
+      "longitude": -0.140662,
+      "quality": 1
+    },
+    "W1W 7PQ": {
+      "postcode": "W1W 7PQ",
+      "latitude": 51.518352,
+      "longitude": -0.140698,
+      "quality": 1
+    },
+    "W1W 7QJ": {
+      "postcode": "W1W 7QJ",
+      "latitude": 51.518473,
+      "longitude": -0.140333,
+      "quality": 1
+    },
+    "W1W 8DX": {
+      "postcode": "W1W 8DX",
+      "latitude": 51.516329,
+      "longitude": -0.138993,
+      "quality": 1
+    },
+    "W1W 8QJ": {
+      "postcode": "W1W 8QJ",
+      "latitude": 51.515931,
+      "longitude": -0.140566,
+      "quality": 1
+    },
+    "W5 2XA": {
+      "postcode": "W5 2XA",
+      "latitude": 51.513314,
+      "longitude": -0.306225,
+      "quality": 1
+    },
+    "W6 9TJ": {
+      "postcode": "W6 9TJ",
+      "latitude": 51.490387,
+      "longitude": -0.242326,
+      "quality": 1
+    },
+    "W7 3SU": {
+      "postcode": "W7 3SU",
+      "latitude": 51.508616,
+      "longitude": -0.336733,
+      "quality": 1
+    },
+    "W8 7RL": {
+      "postcode": "W8 7RL",
+      "latitude": 51.500835,
+      "longitude": -0.194275,
+      "quality": 1
+    },
+    "W9 3RG": {
+      "postcode": "W9 3RG",
+      "latitude": 51.523193,
+      "longitude": -0.197903,
+      "quality": 1
+    },
+    "WC1A 1LY": {
+      "postcode": "WC1A 1LY",
+      "latitude": 51.517656,
+      "longitude": -0.125174,
+      "quality": 1
+    },
+    "WC1E 7DB": {
+      "postcode": "WC1E 7DB",
+      "latitude": 51.52009,
+      "longitude": -0.130638,
+      "quality": 1
+    },
+    "WC1E 7HN": {
+      "postcode": "WC1E 7HN",
+      "latitude": 51.52152,
+      "longitude": -0.134587,
+      "quality": 1
+    },
+    "WC1H 9RE": {
+      "postcode": "WC1H 9RE",
+      "latitude": 51.525384,
+      "longitude": -0.125952,
+      "quality": 1
+    },
+    "WC1N 1AF": {
+      "postcode": "WC1N 1AF",
+      "latitude": 51.524275,
+      "longitude": -0.123504,
+      "quality": 1
+    },
+    "WC2B 5RR": {
+      "postcode": "WC2B 5RR",
+      "latitude": 51.514653,
+      "longitude": -0.122429,
+      "quality": 1
+    },
+    "WC2H 9HA": {
+      "postcode": "WC2H 9HA",
+      "latitude": 51.513615,
+      "longitude": -0.127228,
+      "quality": 1
+    },
+    "WC2H 9NY": {
+      "postcode": "WC2H 9NY",
+      "latitude": 51.512232,
+      "longitude": -0.127342,
+      "quality": 1
+    },
+    "E1 2AD": {
+      "postcode": "E1 2AD",
+      "latitude": 51.517776,
+      "longitude": -0.060667,
+      "quality": 1
+    },
+    "E1 4NS": {
+      "postcode": "E1 4NS",
+      "latitude": 51.524637,
+      "longitude": -0.040683,
+      "quality": 1
+    },
+    "EC1A 7BE": {
+      "postcode": "EC1A 7BE",
+      "latitude": 51.517751,
+      "longitude": -0.100379,
+      "quality": 1
+    },
+    "EC1V 9EL": {
+      "postcode": "EC1V 9EL",
+      "latitude": 51.52734,
+      "longitude": -0.091099,
+      "quality": 1
+    },
+    "HA7 4LP": {
+      "postcode": "HA7 4LP",
+      "latitude": 51.632569,
+      "longitude": -0.310412,
+      "quality": 1
+    },
+    "N19 5NF": {
+      "postcode": "N19 5NF",
+      "latitude": 51.566482,
+      "longitude": -0.139066,
+      "quality": 1
+    },
+    "NW3 2PF": {
+      "postcode": "NW3 2PF",
+      "latitude": 51.552981,
+      "longitude": -0.166289,
+      "quality": 1
+    },
+    "SE1 1UL": {
+      "postcode": "SE1 1UL",
+      "latitude": 51.502722,
+      "longitude": -0.089678,
+      "quality": 1
+    },
+    "SE1 7EH": {
+      "postcode": "SE1 7EH",
+      "latitude": 51.49796,
+      "longitude": -0.11888,
+      "quality": 1
+    },
+    "SE1 9NH": {
+      "postcode": "SE1 9NH",
+      "latitude": 51.506519,
+      "longitude": -0.109823,
+      "quality": 1
+    },
+    "SE14 6NW": {
+      "postcode": "SE14 6NW",
+      "latitude": 51.474144,
+      "longitude": -0.035375,
+      "quality": 1
+    },
+    "SE5 8AF": {
+      "postcode": "SE5 8AF",
+      "latitude": 51.46986,
+      "longitude": -0.089021,
+      "quality": 1
+    },
+    "SE5 9RJ": {
+      "postcode": "SE5 9RJ",
+      "latitude": 51.468409,
+      "longitude": -0.096022,
+      "quality": 1
+    },
+    "SW7 2AZ": {
+      "postcode": "SW7 2AZ",
+      "latitude": 51.499334,
+      "longitude": -0.179178,
+      "quality": 1
+    },
+    "WC1B 5DR": {
+      "postcode": "WC1B 5DR",
+      "latitude": 51.522485,
+      "longitude": -0.127426,
+      "quality": 1
+    },
+    "WC1E 6BT": {
+      "postcode": "WC1E 6BT",
+      "latitude": 51.523571,
+      "longitude": -0.132398,
+      "quality": 1
+    },
+    "WC1E 7HT": {
+      "postcode": "WC1E 7HT",
+      "latitude": 51.520927,
+      "longitude": -0.130661,
+      "quality": 1
+    },
+    "WC1E 7HU": {
+      "postcode": "WC1E 7HU",
+      "latitude": 51.520644,
+      "longitude": -0.128698,
+      "quality": 1
+    },
+    "WC1E 7HX": {
+      "postcode": "WC1E 7HX",
+      "latitude": 51.521893,
+      "longitude": -0.130334,
+      "quality": 1
+    },
+    "WC1H 0AB": {
+      "postcode": "WC1H 0AB",
+      "latitude": 51.523273,
+      "longitude": -0.130623,
+      "quality": 1
+    },
+    "WC1H 0AH": {
+      "postcode": "WC1H 0AH",
+      "latitude": 51.52507,
+      "longitude": -0.132755,
+      "quality": 1
+    },
+    "WC1H 0AL": {
+      "postcode": "WC1H 0AL",
+      "latitude": 51.522979,
+      "longitude": -0.127939,
+      "quality": 1
+    },
+    "WC1H 0BW": {
+      "postcode": "WC1H 0BW",
+      "latitude": 51.525734,
+      "longitude": -0.132108,
+      "quality": 1
+    },
+    "WC1H 0PY": {
+      "postcode": "WC1H 0PY",
+      "latitude": 51.524917,
+      "longitude": -0.131622,
+      "quality": 1
+    },
+    "WC1H 0XG": {
+      "postcode": "WC1H 0XG",
+      "latitude": 51.522352,
+      "longitude": -0.129234,
+      "quality": 1
+    },
+    "WC1N 1AX": {
+      "postcode": "WC1N 1AX",
+      "latitude": 51.525085,
+      "longitude": -0.122432,
+      "quality": 1
+    },
+    "WC1N 1EH": {
+      "postcode": "WC1N 1EH",
+      "latitude": 51.52323,
+      "longitude": -0.120073,
+      "quality": 1
+    },
+    "WC1N 1PF": {
+      "postcode": "WC1N 1PF",
+      "latitude": 51.525785,
+      "longitude": -0.122346,
+      "quality": 1
+    },
+    "WC1N 3BG": {
+      "postcode": "WC1N 3BG",
+      "latitude": 51.522173,
+      "longitude": -0.121976,
+      "quality": 1
+    },
+    "WC1X 9EW": {
+      "postcode": "WC1X 9EW",
+      "latitude": 51.529825,
+      "longitude": -0.115202,
+      "quality": 1
+    },
+    "WC2A 1LR": {
+      "postcode": "WC2A 1LR",
+      "latitude": 51.514994,
+      "longitude": -0.111173,
+      "quality": 1
+    },
+    "WC2A 2HD": {
+      "postcode": "WC2A 2HD",
+      "latitude": 51.514836,
+      "longitude": -0.115893,
+      "quality": 1
+    },
+    "WC2R 2LS": {
+      "postcode": "WC2R 2LS",
+      "latitude": 51.511613,
+      "longitude": -0.116228,
+      "quality": 1
+    }
+  }
+}

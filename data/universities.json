@@ -1,0 +1,50 @@
+[
+  {
+    "id": "local-c8886024-00e0-5129-9b15-6c6b92f00990",
+    "name": "Birkbeck"
+  },
+  {
+    "id": "local-7957cc97-7a75-54d3-8cf8-e1b1c7e6f57d",
+    "name": "Courtauld Institute"
+  },
+  {
+    "id": "local-7100689d-bb37-5d8f-acb3-1cf52f25f030",
+    "name": "Goldsmiths"
+  },
+  {
+    "id": "local-fdc9d874-a22e-5a16-8559-3169b50242d1",
+    "name": "Imperial College London"
+  },
+  {
+    "id": "local-8ebbfe88-374d-537e-8a0f-1cdc50892812",
+    "name": "King's College London"
+  },
+  {
+    "id": "local-1a35737a-bf54-5b8c-a4b6-1f624fd7c053",
+    "name": "LSE"
+  },
+  {
+    "id": "local-1e44f12f-dde2-52cd-ac59-8f0512f2237a",
+    "name": "LSHTM"
+  },
+  {
+    "id": "local-ad0b0eb3-c8e4-5804-9cd4-5cc3e0b058a8",
+    "name": "Queen Mary University of London"
+  },
+  {
+    "id": "local-136bf07a-cb05-5ad3-95a7-c8f179ec95aa",
+    "name": "SOAS"
+  },
+  {
+    "id": "local-f8a1af85-15d6-5494-bf69-fd340ad3f5be",
+    "name": "UCL"
+  },
+  {
+    "id": "local-488d0374-72f2-5def-a931-856314dcda2e",
+    "name": "University of London"
+  },
+  {
+    "id": "local-fb8d81f6-1028-5d19-9fab-2ff8d6ab2948",
+    "name": "University of London (SAS)"
+  }
+]
