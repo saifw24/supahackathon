@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { venuePhoto, venueGraphic } from "@/lib/venue-photos";
 import {
   BookOpen,
   Building2,
@@ -32,6 +33,7 @@ export default function VenueCard({
   onCompare,
   onHover,
   reasons = [],
+  distance,
 }: {
   venue: Venue;
   selected: boolean;
@@ -42,6 +44,7 @@ export default function VenueCard({
   onCompare: () => void;
   onHover: (value: boolean) => void;
   reasons?: string[];
+  distance?: number;
 }) {
   const score = currentCrowd(v);
   const open = openingStatus(v);
@@ -59,8 +62,11 @@ export default function VenueCard({
       >
         <div className="venue-image">
           <Image
-            src={`/space-${v.image_variant}.svg`}
-            alt="Original illustration of a work-friendly interior"
+            src={venuePhoto(v)?.src || venueGraphic(v)}
+            alt={
+              venuePhoto(v)?.alt ||
+              `${v.category === "Library" ? "Book" : "Coffee mug"} illustration`
+            }
             fill
             sizes="(max-width: 600px) 110px, 132px"
           />
@@ -78,6 +84,9 @@ export default function VenueCard({
         </div>
         <div className="venue-info">
           <div className="card-meta">
+            {distance !== undefined && Number.isFinite(distance)
+              ? `${v.coordinate_precision === "postcode" ? "≈ " : ""}${distance < 1 ? Math.round(distance * 1000) + " m" : distance.toFixed(1) + " km"} away · `
+              : ""}
             {v.area}
             <span>·</span>
             {v.category}
@@ -124,6 +133,9 @@ export default function VenueCard({
             <span className="crowd-tag">
               <i style={{ background: crowdColor(score) }} />
               {crowdLabel(score)}
+              {score !== null && v.busyness_source === "visitor_report"
+                ? " · Visitor report"
+                : ""}
             </span>
             <span className={`opening opening-${open}`}>
               {open === "open"

@@ -123,10 +123,22 @@ try {
     /Geist/,
   );
   await page.locator(".nook-marker").first().waitFor();
-  assert.equal(await page.locator(".nook-marker").count(), 113);
+  assert.equal(await page.locator(".nook-marker").count(), 114);
   await page.waitForTimeout(1200);
   assert.equal(await page.locator(".tile-warning").count(), 0);
   await capture(page, "desktop");
+  assert.equal(await page.locator(".marker-icon svg").count(), 114);
+  await page
+    .getByRole("button", { name: "Use my location", exact: true })
+    .click();
+  // This context has no location permission: a useful error must appear.
+  await page.waitForFunction(() =>
+    document
+      .querySelector(".toast")
+      ?.textContent?.includes("Location access was denied"),
+  );
+  await page.getByRole("button", { name: "Dismiss notification" }).click();
+
   await page.getByRole("button", { name: "Preferences", exact: true }).click();
   assert.equal(
     await page
@@ -169,10 +181,8 @@ try {
     /Bloomsbury/,
   );
   await input.fill("cafés with free wifi");
-  await waitCards(page, 0);
-  await page
-    .getByRole("button", { name: "Clear filters", exact: true })
-    .click();
+  await waitCards(page, 4);
+  await page.getByRole("button", { name: "Reset", exact: true }).click();
   await waitCards(page, 134);
   await input.fill("unicorn");
   await waitCards(page, 0);
@@ -258,42 +268,82 @@ try {
   await page.getByRole("button", { name: "Close comparison" }).click();
   await page.getByRole("button", { name: "Clear comparison" }).click();
   assert.equal(
-    await page.getByRole("checkbox", { name: "Demo crowds" }).count(),
+    await page
+      .getByRole("button", { name: "Try crowd demo", exact: true })
+      .count(),
     0,
   );
-  await page
-    .getByRole("button", { name: "Try crowd demo", exact: true })
-    .click();
-  await waitCards(page, 12);
-  await page.getByRole("checkbox", { name: "Demo crowds" }).check();
-  await page.getByRole("button", { name: "Busyness", exact: true }).click();
-  assert.equal(
-    await page
-      .locator(".venue-card")
-      .filter({ hasText: "Crowd unknown" })
-      .count(),
-    3,
-  );
-  assert.match(await page.locator(".legend-title").innerText(), /Demo/);
-  await page.getByRole("button", { name: "Recenter map" }).click();
-  await page.waitForTimeout(600);
-  await capture(page, "heatmap");
-  await page.getByRole("checkbox", { name: "Demo crowds" }).uncheck();
-  assert.equal(
-    await page
-      .locator(".venue-card")
-      .filter({ hasText: "Crowd unknown" })
-      .count(),
-    12,
-  );
-  await page.getByRole("button", { name: "London guide", exact: true }).click();
+  assert.equal(await page.getByText("Elm & Ink", { exact: true }).count(), 0);
+  await page.getByRole("button", { name: "Cafés", exact: true }).click();
+  await waitCards(page, 72);
+  for (const name of [
+    "Santander Work Cafe Triton Square",
+    "Santander Work Cafe Cheapside",
+    "Santander Work Cafe Kensington",
+    "artFix Greenwich",
+  ]) {
+    assert.equal(
+      await page
+        .getByRole("button", { name: `View ${name}`, exact: true })
+        .count(),
+      1,
+    );
+  }
+  await page.getByRole("button", { name: "Reset", exact: true }).click();
   await waitCards(page, 134);
+  await page
+    .getByRole("button", { name: "View Qima Cafe", exact: true })
+    .click();
   assert.equal(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth > innerWidth,
-    ),
-    false,
+    await page
+      .getByText("Postcode coordinate source", { exact: false })
+      .count(),
+    0,
   );
+  assert.match(
+    await page.getByRole("dialog").innerText(),
+    /21 Warren Street, London W1T 5LT/,
+  );
+  await page.getByRole("button", { name: "Close venue details" }).click();
+  const geoContext = await browser.newContext({
+    viewport: { width: 1440, height: 1000 },
+    geolocation: { latitude: 51.5198, longitude: -0.1348, accuracy: 15 },
+    permissions: ["geolocation"],
+  });
+  await geoContext.route("**/*", restrictNetwork);
+  await geoContext.addInitScript(
+    (value) =>
+      localStorage.setItem("nook.preferences.v1", JSON.stringify(value)),
+    stored,
+  );
+  const geoPage = await geoContext.newPage();
+  await geoPage.goto(base);
+  await waitCards(geoPage, 134);
+  await geoPage
+    .getByRole("button", { name: "Use my location", exact: true })
+    .click();
+  await geoPage.getByRole("img", { name: "Your current location" }).waitFor();
+  await geoPage.waitForTimeout(1000);
+  assert.match(
+    await geoPage.locator(".results-sort").innerText(),
+    /Nearest first/,
+  );
+  assert.match(
+    await geoPage.locator(".venue-card").first().innerText(),
+    /m away/,
+  );
+  assert.equal(await geoPage.locator(".map-area").innerText(), "Around you");
+  // The marker's projected position must be near the map centre after the zoom.
+  const dot = await geoPage.locator(".user-location-dot").boundingBox();
+  const canvas = await geoPage.locator(".map-canvas").boundingBox();
+  assert.ok(
+    Math.abs(dot.x + dot.width / 2 - (canvas.x + canvas.width / 2)) < 25,
+  );
+  assert.ok(
+    Math.abs(dot.y + dot.height / 2 - (canvas.y + canvas.height / 2)) < 25,
+  );
+  await capture(geoPage, "location-nearby");
+  await geoContext.close();
   await context.close();
   const mobile = await browser.newContext({
     viewport: { width: 390, height: 844 },
@@ -355,10 +405,11 @@ try {
     "No Supabase or other unapproved network requests",
   );
   console.log(
-    "PASS: first-visit preferences, reload/edit/ranking, university access, local bookmarks, 134 imports, 113 map pins, Geist/tagline, comparison, fictional-only crowd simulation and desktop/mobile layouts. No Supabase connections.",
+    "PASS: first-visit preferences, reload/edit/ranking, university access, local bookmarks, 134 imports, 114 map pins, Geist/tagline, comparison, café coverage, street labels, geolocation and desktop/mobile layouts. No Supabase connections.",
   );
 } catch (error) {
   if (debugPage && !debugPage.isClosed()) await capture(debugPage, "failure");
+  console.error({ errors, forbidden });
   throw error;
 } finally {
   await browser.close();

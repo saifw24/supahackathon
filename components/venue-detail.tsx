@@ -1,4 +1,6 @@
+import { useState } from "react";
 import Image from "next/image";
+import { venuePhoto, venueGraphic } from "@/lib/venue-photos";
 import {
   ArrowUpRight,
   Bookmark,
@@ -12,9 +14,12 @@ import {
   Music2,
   ShieldCheck,
   Volume2,
+  PlugZap,
+  PoundSterling,
   Wifi,
   X,
 } from "lucide-react";
+import { venueFact } from "@/lib/venue-facts";
 import { Venue } from "@/lib/types";
 import {
   ACCESS_LABELS,
@@ -33,6 +38,10 @@ export default function VenueDetail({
   onCompare,
   saved,
   compared,
+  onReport,
+  reportsError,
+  reportingConfigured,
+  signedIn,
 }: {
   venue: Venue;
   onClose: () => void;
@@ -40,7 +49,15 @@ export default function VenueDetail({
   onCompare: () => void;
   saved: boolean;
   compared: boolean;
+  onReport: (score: number, present: boolean) => Promise<boolean>;
+  reportsError: string;
+  reportingConfigured: boolean;
+  signedIn: boolean;
 }) {
+  const [present, setPresent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [reportError, setReportError] = useState("");
+  const [sent, setSent] = useState(false);
   const score = currentCrowd(v),
     open = openingStatus(v);
   const known = (val: boolean | null) =>
@@ -56,13 +73,15 @@ export default function VenueDetail({
       >
         <div className="detail-image">
           <Image
-            src={`/space-${v.image_variant}.svg`}
-            alt="Original neutral interior illustration; not a venue photograph"
+            src={venuePhoto(v)?.src || venueGraphic(v)}
+            alt={
+              venuePhoto(v)?.alt ||
+              `${v.category === "Library" ? "Book" : "Coffee mug"} illustration`
+            }
             fill
             sizes="520px"
             priority
           />
-          <span className="illustration-label">Interior illustration</span>
           <button
             className="close-button"
             onClick={onClose}
@@ -71,6 +90,23 @@ export default function VenueDetail({
             <X size={20} />
           </button>
         </div>
+        {venuePhoto(v) && (
+          <p className="photo-credit">
+            Photo:{" "}
+            <a href={venuePhoto(v)!.source} target="_blank" rel="noreferrer">
+              {venuePhoto(v)!.author}
+            </a>{" "}
+            ·{" "}
+            <a
+              href={venuePhoto(v)!.license_url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {venuePhoto(v)!.license}
+            </a>
+            . Archive image; appearance may have changed.
+          </p>
+        )}
         <div className="detail-body">
           <p className="eyebrow">
             {v.area} · {v.category}
@@ -142,7 +178,7 @@ export default function VenueDetail({
                 ).map(([field, label]) => (
                   <div key={field}>
                     <dt>{label}</dt>
-                    <dd>{v.reported![field] || "Unknown"}</dd>
+                    <dd>{venueFact(v, field) || "Ask the venue"}</dd>
                   </div>
                 ))}
               </dl>
@@ -152,23 +188,44 @@ export default function VenueDetail({
             <h3>{v.reported ? "At a glance" : "Good to know"}</h3>
             <div className="fact-grid">
               {[
-                [<Wifi key="w" size={17} />, "Free Wi-Fi", known(v.free_wifi)],
+                [
+                  <Wifi key="w" size={17} />,
+                  v.free_wifi === null ? "Wi-Fi" : "Free Wi-Fi",
+                  v.free_wifi === null
+                    ? venueFact(v, "wifi") ||
+                      (v.wifi_available ? "Available" : "Unknown")
+                    : known(v.free_wifi),
+                ],
                 [
                   <Laptop key="l" size={17} />,
                   "Laptops allowed",
-                  known(v.laptops_allowed),
+                  venueFact(v, "laptops") || known(v.laptops_allowed),
                 ],
                 [
                   <Volume2 key="n" size={17} />,
                   "Noise level",
-                  v.noise ?? "Unknown",
+                  venueFact(v, "noise") || v.noise || "Unknown",
                 ],
                 [
                   <Music2 key="m" size={17} />,
                   "Loud music",
                   known(v.loud_music),
                 ],
-                [<Clock3 key="c" size={17} />, "Stay policy", stayLabel(v)],
+                [
+                  <PlugZap key="p" size={17} />,
+                  "Power sockets",
+                  venueFact(v, "sockets") || "Ask the venue",
+                ],
+                [
+                  <PoundSterling key="price" size={17} />,
+                  "Prices",
+                  venueFact(v, "price_note") || priceLabel(v),
+                ],
+                [
+                  <Clock3 key="c" size={17} />,
+                  "Stay policy",
+                  venueFact(v, "time_limit") || stayLabel(v),
+                ],
                 [
                   <ShieldCheck key="s" size={17} />,
                   "Access",
@@ -205,7 +262,7 @@ export default function VenueDetail({
                 ).map(([field, label]) => (
                   <div key={field}>
                     <dt>{label}</dt>
-                    <dd>{v.reported![field] || "Unknown"}</dd>
+                    <dd>{venueFact(v, field) || "Ask the venue"}</dd>
                   </div>
                 ))}
               </dl>
@@ -219,10 +276,12 @@ export default function VenueDetail({
             </div>
             <p>
               {score === null
-                ? "No current, verified observation. Unknown does not mean quiet."
+                ? "No recent crowd information. Unknown does not mean quiet."
                 : v.busyness_source === "demo"
                   ? "Simulated demonstration value. This is not live venue data."
-                  : `Source: ${v.busyness_source?.replace("_", " ")}.`}
+                  : v.busyness_source === "visitor_report"
+                    ? `Based on ${v.busyness_report_count ?? 1} recent visitor report${v.busyness_report_count === 1 ? "" : "s"}. Self-reported, not a venue occupancy measurement.`
+                    : `Source: ${v.busyness_source?.replace("_", " ")}.`}
             </p>
             {score !== null && v.busyness_observed_at && (
               <small>
@@ -239,6 +298,88 @@ export default function VenueDetail({
                   timeZone: "Europe/London",
                 })}
               </small>
+            )}
+            {!v.is_demo && (
+              <div className="visitor-report-form">
+                <h4>Here now? Share how busy it feels.</h4>
+                <p>
+                  Visitor reports last 30 minutes. Your identity and location
+                  are not displayed.
+                </p>
+                {reportsError && (
+                  <small role="status">
+                    {reportsError} Existing reports expire automatically.
+                  </small>
+                )}
+                {reportingConfigured ? (
+                  <>
+                    <label>
+                      <input
+                        type="checkbox"
+                        checked={present}
+                        onChange={(e) => {
+                          setPresent(e.target.checked);
+                          setSent(false);
+                        }}
+                      />{" "}
+                      I’m at this venue now
+                    </label>
+                    <div className="report-options">
+                      {(
+                        [
+                          [20, "Not too busy"],
+                          [50, "A little busy"],
+                          [85, "Busy"],
+                        ] as const
+                      ).map(([value, label]) => (
+                        <button
+                          key={value}
+                          className="secondary"
+                          disabled={!present || sending || sent}
+                          onClick={async () => {
+                            setSending(true);
+                            setReportError("");
+                            try {
+                              const submitted = await onReport(value, present);
+                              setSent(submitted);
+                            } catch (e) {
+                              setReportError(
+                                e instanceof Error
+                                  ? e.message
+                                  : "Your report could not be sent.",
+                              );
+                            } finally {
+                              setSending(false);
+                            }
+                          }}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                    {!signedIn && (
+                      <small>
+                        Sign in to submit. Browsing and preferences stay
+                        available without an account.
+                      </small>
+                    )}
+                    {sent && <p role="status">Report shared. Thank you.</p>}
+                    {reportError && <p role="alert">{reportError}</p>}
+                  </>
+                ) : (
+                  <small>Visitor reporting is coming soon.</small>
+                )}
+                {v.reported?.university === "UCL" && (
+                  <a
+                    href="https://www.ucl.ac.uk/library/using-library/libraries-and-study-spaces/available-study-spaces"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Check official UCL seat availability{" "}
+                    <ExternalLink size={13} />
+                  </a>
+                )}
+              </div>
             )}
           </section>
           <section className="detail-section">
@@ -282,14 +423,14 @@ export default function VenueDetail({
                   })}
                 </div>
                 <small>
-                  Regular schedule in Europe/London. Special hours and current
-                  opening are unverified. Check before travelling.
+                  Regular schedule in Europe/London. Special hours may differ;
+                  check before travelling.
                 </small>
               </>
             ) : (
               <p>
-                Opening hours haven’t been recorded. Check directly before
-                visiting.
+                {venueFact(v, "hours_as_reported") ||
+                  "Opening hours haven’t been recorded. Check directly before visiting."}
               </p>
             )}
           </section>
@@ -302,12 +443,22 @@ export default function VenueDetail({
                   ? `Attributes last checked ${new Date(v.verified_at).toLocaleDateString("en-GB")}. Policies may change.`
                   : "This venue has not yet been verified."}
             </p>
+            {v.official_source && (
+              <p>
+                Selected details checked on the{" "}
+                <a href={v.official_source} target="_blank" rel="noreferrer">
+                  venue’s official website
+                </a>{" "}
+                on {v.official_checked_at}. Other details come from the supplied
+                guide and may need confirming.
+              </p>
+            )}
             {v.reported && (
               <p>
                 These supplied reports have not been independently verified.
                 Source date: {v.reported.source_date || "not supplied"}.{" "}
-                {v.reported.verification}. Current policies, hours and trading
-                status may differ.
+                {v.reported.verification}. Other policies and trading status may
+                differ.
               </p>
             )}
             {v.coordinate_precision === "postcode" && (
@@ -340,16 +491,6 @@ export default function VenueDetail({
                   <ExternalLink size={13} />
                 </a>
               ),
-            )}
-            {v.coordinate_source && (
-              <a
-                className="source-link"
-                href={v.coordinate_source}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Postcode coordinate source <ExternalLink size={13} />
-              </a>
             )}
             <p className="review-fallback">
               Google reviews aren’t connected. The notes above come from the

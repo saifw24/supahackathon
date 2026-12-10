@@ -1,0 +1,512 @@
+{
+  "Qima Cafe": {
+    "url": "https://qimacafe.com/pages/qima-cafe-exceptional-coffee-exceptional-pastry",
+    "checked_at": "2026-12-10",
+    "details": {
+      "hours_as_reported": "Mon\u2013Fri 08:00\u201319:00; Sat\u2013Sun 09:00\u201319:00",
+      "address": "21 Warren Street, London W1T 5LT"
+    },
+    "fields": {
+      "address": "21 Warren Street, London W1T 5LT",
+      "opening_intervals": [
+        {
+          "day": 1,
+          "opens": "08:00",
+          "closes": "19:00"
+        },
+        {
+          "day": 2,
+          "opens": "08:00",
+          "closes": "19:00"
+        },
+        {
+          "day": 3,
+          "opens": "08:00",
+          "closes": "19:00"
+        },
+        {
+          "day": 4,
+          "opens": "08:00",
+          "closes": "19:00"
+        },
+        {
+          "day": 5,
+          "opens": "08:00",
+          "closes": "19:00"
+        },
+        {
+          "day": 6,
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "day": 0,
+          "opens": "09:00",
+          "closes": "19:00"
+        }
+      ]
+    }
+  },
+  "Host Cafe": {
+    "url": "https://www.hostcafelondon.com/",
+    "checked_at": "2026-12-10",
+    "details": {
+      "wifi": "Free Wi-Fi",
+      "laptops": "Work and study welcome; book in advance beyond 90 minutes",
+      "noise": "Quiet seating",
+      "time_limit": "Book in advance to work for more than 90 minutes",
+      "hours_as_reported": "Mon\u2013Fri 07:30\u201316:00",
+      "address": "St Mary Aldermary Church, Watling Street, London EC4M 9BW"
+    },
+    "fields": {
+      "address": "St Mary Aldermary Church, Watling Street, London EC4M 9BW",
+      "free_wifi": true,
+      "wifi_available": true,
+      "laptops_allowed": true,
+      "noise": "quiet",
+      "stay_minutes": 90,
+      "no_stated_limit": false,
+      "opening_intervals": [
+        {
+          "day": 1,
+          "opens": "07:30",
+          "closes": "16:00"
+        },
+        {
+          "day": 2,
+          "opens": "07:30",
+          "closes": "16:00"
+        },
+        {
+          "day": 3,
+          "opens": "07:30",
+          "closes": "16:00"
+        },
+        {
+          "day": 4,
+          "opens": "07:30",
+          "closes": "16:00"
+        },
+        {
+          "day": 5,
+          "opens": "07:30",
+          "closes": "16:00"
+        }
+      ]
+    }
+  },
+  "Store Street Espresso": {
+    "url": "https://www.storestespresso.co.uk/",
+    "checked_at": "2026-12-10",
+    "details": {
+      "hours_as_reported": "Mon\u2013Fri 07:30\u201318:00; Sat 09:00\u201317:30; Sun 09:30\u201317:00"
+    },
+    "fields": {
+      "opening_intervals": [
+        {
+          "day": 1,
+          "opens": "07:30",
+          "closes": "18:00"
+        },
+        {
+          "day": 2,
+          "opens": "07:30",
+          "closes": "18:00"
+        },
+        {
+          "day": 3,
+          "opens": "07:30",
+          "closes": "18:00"
+        },
+        {
+          "day": 4,
+          "opens": "07:30",
+          "closes": "18:00"
+        },
+        {
+          "day": 5,
+          "opens": "07:30",
+          "closes": "18:00"
+        },
+        {
+          "day": 6,
+          "opens": "09:00",
+          "closes": "17:30"
+        },
+        {
+          "day": 0,
+          "opens": "09:30",
+          "closes": "17:00"
+        }
+      ]
+    }
+  },
+  "Kaffeine": {
+    "url": "https://kaffeine.co.uk/",
+    "checked_at": "2026-12-10",
+    "details": {
+      "hours_as_reported": "Mon\u2013Fri 07:30\u201317:00; Sat 08:30\u201317:00; Sun 09:00\u201317:00"
+    },
+    "fields": {
+      "opening_intervals": [
+        {
+          "day": 1,
+          "opens": "07:30",
+          "closes": "17:00"
+        },
+        {
+          "day": 2,
+          "opens": "07:30",
+          "closes": "17:00"
+        },
+        {
+          "day": 3,
+          "opens": "07:30",
+          "closes": "17:00"
+        },
+        {
+          "day": 4,
+          "opens": "07:30",
+          "closes": "17:00"
+        },
+        {
+          "day": 5,
+          "opens": "07:30",
+          "closes": "17:00"
+        },
+        {
+          "day": 6,
+          "opens": "08:30",
+          "closes": "17:00"
+        },
+        {
+          "day": 0,
+          "opens": "09:00",
+          "closes": "17:00"
+        }
+      ]
+    }
+  },
+  "Prufrock Coffee": {
+    "url": "https://prufrockcoffee.com/",
+    "checked_at": "2026-12-10",
+    "details": {
+      "hours_as_reported": "Mon\u2013Fri 07:30\u201316:30; Sat 08:00\u201317:00; Sun 09:00\u201317:00"
+    },
+    "fields": {
+      "opening_intervals": [
+        {
+          "day": 1,
+          "opens": "07:30",
+          "closes": "16:30"
+        },
+        {
+          "day": 2,
+          "opens": "07:30",
+          "closes": "16:30"
+        },
+        {
+          "day": 3,
+          "opens": "07:30",
+          "closes": "16:30"
+        },
+        {
+          "day": 4,
+          "opens": "07:30",
+          "closes": "16:30"
+        },
+        {
+          "day": 5,
+          "opens": "07:30",
+          "closes": "16:30"
+        },
+        {
+          "day": 6,
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "day": 0,
+          "opens": "09:00",
+          "closes": "17:00"
+        }
+      ]
+    }
+  },
+  "The Monocle Cafe": {
+    "url": "https://monocle.com/monocle-shops-and-cafes/",
+    "checked_at": "2026-12-10",
+    "details": {
+      "hours_as_reported": "Mon\u2013Fri 07:00\u201320:00; Sat\u2013Sun 08:00\u201320:00"
+    },
+    "fields": {
+      "opening_intervals": [
+        {
+          "day": 1,
+          "opens": "07:00",
+          "closes": "20:00"
+        },
+        {
+          "day": 2,
+          "opens": "07:00",
+          "closes": "20:00"
+        },
+        {
+          "day": 3,
+          "opens": "07:00",
+          "closes": "20:00"
+        },
+        {
+          "day": 4,
+          "opens": "07:00",
+          "closes": "20:00"
+        },
+        {
+          "day": 5,
+          "opens": "07:00",
+          "closes": "20:00"
+        },
+        {
+          "day": 6,
+          "opens": "08:00",
+          "closes": "20:00"
+        },
+        {
+          "day": 0,
+          "opens": "08:00",
+          "closes": "20:00"
+        }
+      ]
+    }
+  },
+  "Santander Work Cafe Triton Square": {
+    "url": "https://www.santander.co.uk/workcafe/london-triton-square",
+    "checked_at": "2026-12-10",
+    "details": {
+      "wifi": "Free Wi-Fi",
+      "laptops": "Co-working spaces available to everyone",
+      "access": "Co-working open to all. Free meeting rooms restricted to Santander and TSB banking customers.",
+      "time_limit": "Meeting rooms: maximum 2 hours; no published co-working stay limit",
+      "hours_as_reported": "Coffee: Mon\u2013Fri 07:30\u201317:00. Meeting rooms: 09:30\u201317:00."
+    },
+    "fields": {
+      "free_wifi": true,
+      "wifi_available": true,
+      "laptops_allowed": true,
+      "access": "public",
+      "opening_intervals": [
+        {
+          "day": 1,
+          "opens": "07:30",
+          "closes": "17:00"
+        },
+        {
+          "day": 2,
+          "opens": "07:30",
+          "closes": "17:00"
+        },
+        {
+          "day": 3,
+          "opens": "07:30",
+          "closes": "17:00"
+        },
+        {
+          "day": 4,
+          "opens": "07:30",
+          "closes": "17:00"
+        },
+        {
+          "day": 5,
+          "opens": "07:30",
+          "closes": "17:00"
+        }
+      ]
+    }
+  },
+  "Santander Work Cafe Cheapside": {
+    "url": "https://www.santander.co.uk/workcafe/london-cheapside",
+    "checked_at": "2026-12-10",
+    "details": {
+      "wifi": "Free Wi-Fi",
+      "laptops": "Co-working spaces available to everyone",
+      "access": "Co-working open to all. Free meeting rooms restricted to Santander and TSB banking customers.",
+      "time_limit": "Meeting rooms: maximum 2 hours; no published co-working stay limit",
+      "hours_as_reported": "Coffee: Mon/Fri 08:30\u201315:00; Tue\u2013Thu 08:30\u201316:00. Meeting rooms: Mon\u2013Fri 08:00\u201316:00."
+    },
+    "fields": {
+      "free_wifi": true,
+      "wifi_available": true,
+      "laptops_allowed": true,
+      "access": "public",
+      "opening_intervals": [
+        {
+          "day": 1,
+          "opens": "08:30",
+          "closes": "15:00"
+        },
+        {
+          "day": 2,
+          "opens": "08:30",
+          "closes": "16:00"
+        },
+        {
+          "day": 3,
+          "opens": "08:30",
+          "closes": "16:00"
+        },
+        {
+          "day": 4,
+          "opens": "08:30",
+          "closes": "16:00"
+        },
+        {
+          "day": 5,
+          "opens": "08:30",
+          "closes": "15:00"
+        }
+      ]
+    }
+  },
+  "Santander Work Cafe Kensington": {
+    "url": "https://www.santander.co.uk/workcafe/london-kensington-high-street",
+    "checked_at": "2026-12-10",
+    "details": {
+      "wifi": "Free Wi-Fi",
+      "laptops": "Co-working spaces available to everyone",
+      "access": "Co-working open to all. Free meeting rooms restricted to Santander and TSB banking customers.",
+      "time_limit": "Meeting rooms: maximum 2 hours; no published co-working stay limit",
+      "hours_as_reported": "Coffee: Mon\u2013Fri 08:30\u201316:00; Sat 09:30\u201315:00. Meeting-room hours differ."
+    },
+    "fields": {
+      "free_wifi": true,
+      "wifi_available": true,
+      "laptops_allowed": true,
+      "access": "public",
+      "opening_intervals": [
+        {
+          "day": 1,
+          "opens": "08:30",
+          "closes": "16:00"
+        },
+        {
+          "day": 2,
+          "opens": "08:30",
+          "closes": "16:00"
+        },
+        {
+          "day": 3,
+          "opens": "08:30",
+          "closes": "16:00"
+        },
+        {
+          "day": 4,
+          "opens": "08:30",
+          "closes": "16:00"
+        },
+        {
+          "day": 5,
+          "opens": "08:30",
+          "closes": "16:00"
+        },
+        {
+          "day": 6,
+          "opens": "09:30",
+          "closes": "15:00"
+        }
+      ]
+    }
+  },
+  "WatchHouse Fitzrovia": {
+    "url": "https://watchhouse.com/en-us/blogs/locations/fitzrovia",
+    "checked_at": "2026-12-10",
+    "details": {
+      "hours_as_reported": "Mon\u2013Fri 08:00\u201317:30; Sat\u2013Sun 09:00\u201317:30"
+    },
+    "fields": {
+      "opening_intervals": [
+        {
+          "day": 1,
+          "opens": "08:00",
+          "closes": "17:30"
+        },
+        {
+          "day": 2,
+          "opens": "08:00",
+          "closes": "17:30"
+        },
+        {
+          "day": 3,
+          "opens": "08:00",
+          "closes": "17:30"
+        },
+        {
+          "day": 4,
+          "opens": "08:00",
+          "closes": "17:30"
+        },
+        {
+          "day": 5,
+          "opens": "08:00",
+          "closes": "17:30"
+        },
+        {
+          "day": 6,
+          "opens": "09:00",
+          "closes": "17:30"
+        },
+        {
+          "day": 0,
+          "opens": "09:00",
+          "closes": "17:30"
+        }
+      ]
+    }
+  },
+  "artFix Greenwich": {
+    "url": "https://www.artfix.org.uk/our-spaces/",
+    "checked_at": "2026-12-10",
+    "details": {
+      "hours_as_reported": "Mon\u2013Sun 09:00\u201318:00",
+      "laptops": "Hot desks available in the workspace; ask about booking and fees"
+    },
+    "fields": {
+      "opening_intervals": [
+        {
+          "day": 1,
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        {
+          "day": 2,
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        {
+          "day": 3,
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        {
+          "day": 4,
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        {
+          "day": 5,
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        {
+          "day": 6,
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        {
+          "day": 0,
+          "opens": "09:00",
+          "closes": "18:00"
+        }
+      ]
+    }
+  }
+}

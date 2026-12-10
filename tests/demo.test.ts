@@ -61,8 +61,8 @@ test("imports include both source tabs without duplicate venues", () => {
     51,
   );
   assert.equal(new Set(IMPORTED_VENUES.map((v) => v.id)).size, 134);
-  assert.equal(IMPORTED_VENUES.filter(hasCoordinates).length, 113);
-  assert.equal(IMPORTED_VENUES.filter((v) => !hasCoordinates(v)).length, 21);
+  assert.equal(IMPORTED_VENUES.filter(hasCoordinates).length, 114);
+  assert.equal(IMPORTED_VENUES.filter((v) => !hasCoordinates(v)).length, 20);
   assert.ok(IMPORTED_VENUES.every((v) => !v.is_demo && v.verified_at === null));
 });
 test("missing positions stay unknown; postcode directions target the venue address", () => {
@@ -84,7 +84,7 @@ test("conditional policies, prices and reported schedules do not become verified
   assert.equal(v.laptops_allowed, null);
   assert.match(v.reported!.time_limit ?? "", /suggested/);
   assert.ok(
-    IMPORTED_VENUES.every(
+    IMPORTED_VENUES.filter((v) => !v.official_source).every(
       (v) =>
         v.price === null &&
         v.free_wifi === null &&

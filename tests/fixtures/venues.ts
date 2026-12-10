@@ -1,4 +1,4 @@
-import { Venue } from "./types";
+import { Venue } from "../../lib/types";
 const schedule = [1, 2, 3, 4, 5, 6].map((day) => ({
   day,
   opens: "08:00",

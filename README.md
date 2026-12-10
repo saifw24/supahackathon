@@ -47,7 +47,7 @@ Search understands categories, London neighbourhoods, UCL→Bloomsbury, noise, l
 
 Wi-Fi availability and confirmed-free Wi-Fi are separate facets. Noise and loud music are separate. Stays distinguish unknown, no stated limit and a stated duration. Independent regular opening intervals use Europe/London and DST; missing schedules remain unknown. Imported reports do not have verified schedules.
 
-Real venue reports always have unknown busyness unless an independent current observation exists. **Try crowd demo** switches to 12 explicitly fictional venues; only there can **Demo crowds** add deterministic browser-only samples. Three sample venues remain unknown. Samples expire after 15 minutes and are never written to a database or attached to real venues. The heat surface includes only known observations and retains unknown markers. It represents relative venue busyness, not street population.
+Visitor busyness is free to read without an account. Signed-in visitors with a confirmed email can report how busy a venue feels, confirming they are there now. Reports expire after 30 minutes; summaries use each visitor’s latest report, refresh every minute and never disclose account IDs or precise visitor location. Reporting is limited to one per minute and 20 per hour. No paid crowd API is used. Fictional venue and crowd controls have been removed.
 
 ## Map and design
 
@@ -65,7 +65,7 @@ The interface uses locally bundled Geist throughout, with the original warm pale
 4. `supabase/venues-import.sql` — all 134 source reports, safe to rerun for their fixed IDs.
 5. Optional: `supabase/migrations/202612100004_optional_preference_sync.sql` — account-backed preference payload, protected by the existing owner-only profile RLS.
 
-Skip `supabase/seed.sql` unless you separately want the original fictional dataset in the database. Anonymous use does not need it, authentication or credentials. Optional real sign-in requires migration 004, Email auth, redirect configuration and a public project URL/publishable key. Keep `NEXT_PUBLIC_NOOK_MODE=demo`; do not change modes for sync.
+The old fictional seed file has been removed. Anonymous use does not need it, authentication or credentials. Optional real sign-in requires migration 004, Email auth, redirect configuration and a public project URL/publishable key. Keep `NEXT_PUBLIC_NOOK_MODE=demo`; do not change modes for sync.
 
 The import intentionally preserves reports in `venue_imports`; it does not silently populate a verified `locations` catalog. The original catalog/account implementation is preserved behind `NEXT_PUBLIC_NOOK_MODE=connected` for later work; it is separate from the optional preference-sync feature. No real Supabase authentication, SQL execution or RLS test has been run. Cross-device sync behavior is tested with mocked localhost responses only.
 
@@ -81,7 +81,7 @@ Optional `--geocode` looks up only missing postcodes in the public Postcodes.io 
 
 ## Browser verification
 
-The browser smoke script allows only localhost and the public OpenFreeMap host. Supabase and all other remote hosts are blocked. It checks first-visit onboarding, stored preferences on reload, preference editing/ranking, local bookmarks, university restrictions, discovery, comparison, the fictional-only crowd demo, responsive layouts, runtime errors, Geist and tagline removal. Captures go to ignored `test-results/`. `NOOK_TEST_URL` can override localhost; keep it local while following the no-Supabase workflow.
+The browser smoke script allows only localhost and the public OpenFreeMap host. Supabase and all other remote hosts are blocked. It checks first-visit onboarding, stored preferences on reload, preference editing/ranking, local bookmarks, university restrictions, discovery, comparison, all café categories, geolocation and the absence of fictional places, responsive layouts, runtime errors, Geist and tagline removal. Captures go to ignored `test-results/`. `NOOK_TEST_URL` can override localhost; keep it local while following the no-Supabase workflow.
 
 ## Deferred
 

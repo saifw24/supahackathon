@@ -65,7 +65,7 @@
       ],
       "paint": {
         "fill-antialias": true,
-        "fill-color": "#dce5e7"
+        "fill-color": "#dbe8ed"
       }
     },
     {
@@ -119,7 +119,7 @@
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "transportation",
-      "minzoom": 15,
+      "minzoom": 13,
       "filter": [
         "all",
         [
@@ -164,10 +164,10 @@
           [
             "zoom"
           ],
-          15,
-          0.4,
+          13,
+          0.5,
           18,
-          1.2
+          2
         ]
       }
     },
@@ -361,6 +361,249 @@
         "text-color": "#8b8b82",
         "text-halo-color": "#f6f4ef",
         "text-halo-width": 1.5
+      }
+    },
+    {
+      "id": "highway-name-path",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "transportation_name",
+      "minzoom": 16,
+      "filter": [
+        "==",
+        [
+          "get",
+          "class"
+        ],
+        "path"
+      ],
+      "layout": {
+        "symbol-placement": "line",
+        "text-field": [
+          "case",
+          [
+            "has",
+            "name:nonlatin"
+          ],
+          [
+            "concat",
+            [
+              "get",
+              "name:latin"
+            ],
+            " ",
+            [
+              "get",
+              "name:nonlatin"
+            ]
+          ],
+          [
+            "coalesce",
+            [
+              "get",
+              "name_en"
+            ],
+            [
+              "get",
+              "name"
+            ]
+          ]
+        ],
+        "text-font": [
+          "Geist"
+        ],
+        "text-rotation-alignment": "map",
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          10,
+          16,
+          12
+        ],
+        "symbol-spacing": 280
+      },
+      "paint": {
+        "text-color": "#85827c",
+        "text-halo-color": "#f6f4ef",
+        "text-halo-width": 1.5
+      }
+    },
+    {
+      "id": "highway-name-minor",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "transportation_name",
+      "minzoom": 14,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "LineString",
+            "MultiLineString"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "minor",
+            "service",
+            "track"
+          ],
+          true,
+          false
+        ]
+      ],
+      "layout": {
+        "symbol-placement": "line",
+        "text-field": [
+          "case",
+          [
+            "has",
+            "name:nonlatin"
+          ],
+          [
+            "concat",
+            [
+              "get",
+              "name:latin"
+            ],
+            " ",
+            [
+              "get",
+              "name:nonlatin"
+            ]
+          ],
+          [
+            "coalesce",
+            [
+              "get",
+              "name_en"
+            ],
+            [
+              "get",
+              "name"
+            ]
+          ]
+        ],
+        "text-font": [
+          "Geist"
+        ],
+        "text-rotation-alignment": "map",
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          10,
+          16,
+          12
+        ],
+        "symbol-spacing": 280
+      },
+      "paint": {
+        "text-color": "#85827c",
+        "text-halo-blur": 0.5,
+        "text-halo-width": 1.5,
+        "text-halo-color": "#f6f4ef"
+      }
+    },
+    {
+      "id": "highway-name-major",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "transportation_name",
+      "minzoom": 12.2,
+      "filter": [
+        "match",
+        [
+          "get",
+          "class"
+        ],
+        [
+          "primary",
+          "secondary",
+          "tertiary",
+          "trunk"
+        ],
+        true,
+        false
+      ],
+      "layout": {
+        "symbol-placement": "line",
+        "text-field": [
+          "case",
+          [
+            "has",
+            "name:nonlatin"
+          ],
+          [
+            "concat",
+            [
+              "get",
+              "name:latin"
+            ],
+            " ",
+            [
+              "get",
+              "name:nonlatin"
+            ]
+          ],
+          [
+            "coalesce",
+            [
+              "get",
+              "name_en"
+            ],
+            [
+              "get",
+              "name"
+            ]
+          ]
+        ],
+        "text-font": [
+          "Geist"
+        ],
+        "text-rotation-alignment": "map",
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          10,
+          16,
+          12
+        ],
+        "symbol-spacing": 280
+      },
+      "paint": {
+        "text-color": "#85827c",
+        "text-halo-blur": 0.5,
+        "text-halo-width": 1.5,
+        "text-halo-color": "#f6f4ef"
       }
     },
     {
@@ -756,6 +999,6 @@
   },
   "metadata": {
     "nook:source": "https://github.com/hyperknot/openfreemap-styles/tree/main/styles/positron",
-    "nook:changes": "Warm neutral palette; no buildings, railways, road casings, shields or road labels; minor streets only at close zoom; restrained district labels."
+    "nook:changes": "Warm neutral palette; no buildings, railways, road casings or shields; street names and minor streets at neighbourhood zoom; restrained district labels."
   }
 }

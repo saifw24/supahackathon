@@ -1,7 +1,3 @@
--- 134 user-supplied reports: 83 venues + 51 university libraries.
--- Retained UNVERIFIED in a read-only staging table.
--- Postcode centroids are approximate; missing positions stay NULL.
--- Run manually after migration 003. Safe to re-run for these deterministic IDs.
 begin;
 insert into public.venue_imports(id,raw_record,latitude,longitude,coordinate_precision,coordinate_source)
 values ('d10e9f2b-e5d4-5111-a02a-44181eae10c8','{"name": "Bloomsbury Coffee House", "category": "cafe", "zone": "Central", "area": "Bloomsbury", "address": "20 Tavistock Place", "postcode": "WC1H 9RE", "laptops": "yes (don''t hog tables at breakfast/lunch)", "wifi": "yes", "sockets": "yes", "noise": "unknown", "time_limit": "unknown", "access": "open to all", "price_note": "unknown", "hours_as_reported": "unknown", "notes": "Basement cafe popular with UCL students; small, so busy at peak meal times", "source_url": "https://www.ucl.ac.uk/news/students/052017/052017-04052017-10-alternative-study-spaces-in-london ; https://timeout.com/london/blog/the-best-laptop-friendly-cafes-in-bloomsbury-and-fitzrovia-for-actually-getting-some-work-done-033016", "source_date": "2017 / 2016", "verification": "secondary source (guide), not independently verified"}'::jsonb,51.525384,-0.125952,'postcode','https://api.postcodes.io/postcodes/WC1H9RE')

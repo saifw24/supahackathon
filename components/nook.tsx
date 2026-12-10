@@ -16,7 +16,6 @@ import {
   LogOut,
   Map,
   MapPin,
-  RotateCcw,
   Search,
   Settings2,
   SlidersHorizontal,
@@ -36,13 +35,15 @@ import {
   Preferences,
   Venue,
 } from "@/lib/types";
-import { DEMO_VENUES, simulatedScore } from "@/lib/demo";
 import {
   currentCrowd,
   eligible,
   matchReasons,
   matches,
   parseQuery,
+  nearestVenues,
+  venueDistance,
+  type UserLocation,
 } from "@/lib/discovery";
 import {
   AreaRow,
@@ -57,6 +58,11 @@ import { useDemoProfile } from "@/lib/use-demo-profile";
 import { usePreferenceAccount } from "@/lib/use-preference-account";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { rankDemoVenues } from "@/lib/demo-preferences";
+import { useVisitorBusyness } from "@/lib/use-visitor-busyness";
+import {
+  withVisitorReports,
+  submitVisitorReport,
+} from "@/lib/visitor-busyness";
 import VenueCard from "./venue-card";
 import VenueDetail from "./venue-detail";
 import Compare from "./compare";
@@ -87,6 +93,7 @@ function useDebounced<T>(value: T, delay: number) {
   return debounced;
 }
 export default function Nook() {
+  const [origin, setOrigin] = useState<UserLocation | null>(null);
   const [clock, setClock] = useState(0);
   useEffect(() => {
     const id = setInterval(() => setClock(Date.now()), 30000);
@@ -105,13 +112,7 @@ export default function Nook() {
   const [coverage, setCoverage] = useState(0);
   const [loading, setLoading] = useState(Boolean(supabase));
   const [catalogError, setCatalogError] = useState("");
-  const [preview, setPreview] = useState(!DEMO_MODE && !supabase);
-  const [simulated, setSimulated] = useState(false);
-  const [simulation, setSimulation] = useState({
-    step: 0,
-    observed: "",
-    expires: "",
-  });
+  const crowdReports = useVisitorBusyness(true);
   const [heat, setHeat] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [detailId, setDetailId] = useState<string | null>(null);
@@ -204,7 +205,7 @@ export default function Nook() {
     };
   }, [notify]);
   useEffect(() => {
-    if (!supabase || preview) return;
+    if (!supabase) return;
     let active = true;
     const fetchBounds = tab === "discover" ? debouncedBounds : CENTRAL;
     void fetchCatalog(fetchBounds)
@@ -227,7 +228,7 @@ export default function Nook() {
     return () => {
       active = false;
     };
-  }, [debouncedBounds, preview, tab]);
+  }, [debouncedBounds, tab]);
   // Account reads are scoped by the authenticated ID; database RLS is the enforcement boundary.
   useEffect(() => {
     if (!supabase || !user) return;
@@ -266,7 +267,7 @@ export default function Nook() {
       return;
     let active = true;
     void supabase
-      .rpc("recommend_locations", { include_demo: preview })
+      .rpc("recommend_locations", { include_demo: false })
       .then(({ data, error }) => {
         if (!active) return;
         if (error) {
@@ -283,31 +284,21 @@ export default function Nook() {
     return () => {
       active = false;
     };
-  }, [tab, user, prefs, preview, profileVersion]);
+  }, [tab, user, prefs, profileVersion]);
   const venues = useMemo(() => {
-    const source = preview
-      ? DEMO_VENUES
-      : DEMO_MODE
+    const source =
+      DEMO_MODE || !supabase
         ? IMPORTED_VENUES
         : catalog.filter((v) => !v.is_demo);
-    return source.map((v) => {
-      if (preview && simulated && simulation.observed) {
-        const known = !["007", "008", "011"].includes(v.id.slice(-3));
-        return {
-          ...v,
-          busyness_score: known ? simulatedScore(v.id, simulation.step) : null,
-          busyness_source: known ? "demo" : null,
-          busyness_observed_at: known ? simulation.observed : null,
-          busyness_expires_at: known ? simulation.expires : null,
-        };
-      }
+    return source.map((original) => {
+      const v = withVisitorReports(original, crowdReports.reports);
       // Never allow simulated observations to appear on real catalog rows.
       return v.busyness_source === "demo" ||
         (clock > 0 && currentCrowd(v, new Date(clock)) === null)
         ? { ...v, busyness_score: null, busyness_source: null }
         : v;
     });
-  }, [catalog, preview, simulated, simulation, clock]);
+  }, [catalog, clock, crowdReports.reports]);
   const visible = useMemo(() => {
     let result = venues.filter((v) =>
       matches(v, effectiveFilters, parsed.unknown),
@@ -315,14 +306,18 @@ export default function Nook() {
     if (tab === "saved") result = result.filter((v) => savedIds.includes(v.id));
     if (tab === "for-you") {
       if (!prefs.onboarding_complete) return [];
-      if (DEMO_MODE) return rankDemoVenues(result, prefs);
+      if (DEMO_MODE) {
+        const ranked = rankDemoVenues(result, prefs);
+        return origin ? nearestVenues(ranked, origin) : ranked;
+      }
       if (!user) return [];
       result = result
         .filter((v) => rankedIds.includes(v.id) && eligible(v, prefs))
         .sort((a, b) => rankedIds.indexOf(a.id) - rankedIds.indexOf(b.id));
     }
-    return result;
+    return origin ? nearestVenues(result, origin) : result;
   }, [
+    origin,
     venues,
     effectiveFilters,
     parsed.unknown,
@@ -396,9 +391,7 @@ export default function Nook() {
       notify(
         exists
           ? "Removed from your saved spaces."
-          : preview
-            ? "Fictional sample saved to your demo shortlist."
-            : "A good spot, saved for later.",
+          : "A good spot, saved for later.",
       );
     } catch (err) {
       notify(err instanceof Error ? err.message : "Could not save this space.");
@@ -435,29 +428,28 @@ export default function Nook() {
     setTab("for-you");
     notify("Your preferences are saved. Let’s find your kind of space.");
   }
+  async function reportBusyness(
+    venueId: string,
+    score: number,
+    present: boolean,
+  ) {
+    const client = DEMO_MODE ? account.client : supabase;
+    const signedIn = DEMO_MODE ? account.user : user;
+    if (!client || !signedIn) {
+      if (DEMO_MODE) openOptionalSignIn();
+      else setAuthOpen(true);
+      return false;
+    }
+    await submitVisitorReport(client, venueId, score, present);
+    crowdReports.refresh();
+    notify("Thanks. Your visitor report is shared for 30 minutes.");
+    return true;
+  }
   function switchTab(next: Tab) {
     setTab(next);
     setAccountOpen(false);
     if (!DEMO_MODE && next === "for-you" && tab !== next && user)
       setRankLoading(true);
-  }
-  function togglePreview() {
-    setPreview((v) => !v);
-    setSimulated(false);
-    setCompareIds([]);
-    setDetailId(null);
-    setSelected(null);
-    setLoading(Boolean(supabase) && preview);
-    reset();
-  }
-  function startSimulation() {
-    const now = new Date();
-    setSimulation((s) => ({
-      step: s.step + 1,
-      observed: now.toISOString(),
-      expires: new Date(now.getTime() + 15 * 60000).toISOString(),
-    }));
-    setSimulated(true);
   }
   const modalOpen =
     authOpen ||
@@ -784,69 +776,20 @@ export default function Nook() {
           <button onClick={reset}>Clear</button>
         </div>
       )}
-      <div className={`preview-banner ${simulated ? "simulation-active" : ""}`}>
+      <div className="preview-banner">
         <div>
           <Info size={15} />
           <span>
-            {preview ? (
-              <>
-                <strong>Demo places</strong>
-                <span className="banner-extra">
-                  {" "}
-                  · A preview of crowd levels.
-                </span>
-              </>
-            ) : (
-              <>
-                <strong>
-                  {DEMO_MODE
-                    ? `${IMPORTED_VENUES.length} places in London`
-                    : "Curated, not comprehensive."}
-                </strong>
-                <span className="banner-extra">
-                  {" "}
-                  Cafés, libraries and workspaces.
-                </span>
-              </>
-            )}
+            <strong>
+              {DEMO_MODE
+                ? `${IMPORTED_VENUES.length} places in London`
+                : "Curated places in London"}
+            </strong>
+            <span className="banner-extra">
+              {" "}
+              Cafés, libraries and workspaces.
+            </span>
           </span>
-        </div>
-        <div className="preview-actions">
-          {preview && (
-            <>
-              <label className="simulation-toggle">
-                <input
-                  type="checkbox"
-                  checked={simulated}
-                  onChange={(e) => {
-                    if (e.target.checked) startSimulation();
-                    else setSimulated(false);
-                  }}
-                />
-                <span className="switch" /> Demo crowds
-              </label>
-              {simulated && (
-                <button
-                  onClick={startSimulation}
-                  aria-label="Advance crowd simulation"
-                >
-                  <RotateCcw size={14} />
-                  <span>Next sample</span>
-                </button>
-              )}
-            </>
-          )}
-          {(supabase || DEMO_MODE) && (
-            <button onClick={togglePreview}>
-              {preview ? "London guide" : "Try crowd demo"}
-              <ArrowRight size={13} />
-            </button>
-          )}
-          {!supabase && !DEMO_MODE && (
-            <button className="setup-link" onClick={() => setAuthOpen(true)}>
-              Setup <ArrowRight size={13} />
-            </button>
-          )}
         </div>
       </div>
       <main className={`split-layout mobile-${view}`}>
@@ -865,15 +808,17 @@ export default function Nook() {
                     : `${visible.length} spaces to settle in`}
               </strong>
               <span>
-                {preview
-                  ? "Demo collection"
-                  : DEMO_MODE
-                    ? "Cafés, libraries and workspaces"
-                    : `${coverage} curated venues across Central London`}
+                {DEMO_MODE
+                  ? "Cafés, libraries and workspaces"
+                  : `${coverage} curated venues across Central London`}
               </span>
             </div>
             <span className="results-sort">
-              {tab === "for-you" ? "For your preferences" : "Curated selection"}
+              {origin
+                ? "Nearest first"
+                : tab === "for-you"
+                  ? "For your preferences"
+                  : "Curated selection"}
               <ChevronDown size={13} />
             </span>
           </div>
@@ -885,7 +830,7 @@ export default function Nook() {
               </button>
             </div>
           )}
-          {catalogError && !preview ? (
+          {catalogError ? (
             <div className="empty-state">
               <Info size={30} />
               <h2>These spaces are taking a moment.</h2>
@@ -895,9 +840,6 @@ export default function Nook() {
                 onClick={() => setBounds({ ...bounds })}
               >
                 Try again
-              </button>
-              <button className="text-button" onClick={togglePreview}>
-                Explore fictional preview
               </button>
             </div>
           ) : tab !== "discover" && !user && !DEMO_MODE ? (
@@ -973,7 +915,7 @@ export default function Nook() {
                       ? "Use the bookmark on any card. Saved places stay on this device in the demo."
                       : activeCount || query
                         ? "Try fewer filters or another area. Unknown attributes don’t count as a match."
-                        : "No independently sourced spaces in this view yet. Try moving the map or explore the fictional preview."}
+                        : "No spaces in this view yet. Try moving the map or choosing another area."}
                   </p>
                   {activeCount > 0 || query ? (
                     <button className="secondary" onClick={reset}>
@@ -994,6 +936,7 @@ export default function Nook() {
                     <VenueCard
                       key={v.id}
                       venue={v}
+                      distance={origin ? venueDistance(v, origin) : undefined}
                       selected={selected === v.id}
                       saved={savedIds.includes(v.id)}
                       compared={compareIds.includes(v.id)}
@@ -1008,16 +951,15 @@ export default function Nook() {
                   ))}
                 </div>
               )}
+              <a className="about-nook-link" href="#about-nook">
+                What is Nook? ↓
+              </a>
               <div className="list-footer">
                 <BookOpen size={16} />
                 <p>
                   A good space makes all the difference.
                   <br />
-                  <span>
-                    {preview
-                      ? "Original illustrations · Fictional venues"
-                      : "Curated guide · Details may change"}
-                  </span>
+                  <span>Curated guide · Details may change</span>
                 </p>
               </div>
             </>
@@ -1026,24 +968,16 @@ export default function Nook() {
         <aside className="map-panel" aria-label="Map view">
           <VenueMap
             venues={visible}
+            origin={origin}
+            onLocation={setOrigin}
+            onLocationError={notify}
             selected={selected}
             hovered={hovered}
             onSelect={selectVenue}
             onBounds={setBounds}
             heat={heat}
             onHeat={setHeat}
-            simulated={simulated}
           />
-          {heat && preview && !simulated && (
-            <div className="heat-empty">
-              <Info size={16} />
-              <span>
-                No current crowd data.
-                <br />
-                <small>Enable “Demo crowds” to preview the heatmap.</small>
-              </span>
-            </div>
-          )}
         </aside>
       </main>
       <button
@@ -1098,7 +1032,14 @@ export default function Nook() {
       )}
       {detailVenue && !authOpen && !onboarding && !compareOpen && !recovery && (
         <VenueDetail
+          key={detailVenue.id}
           venue={detailVenue}
+          onReport={(score, present) =>
+            reportBusyness(detailVenue.id, score, present)
+          }
+          reportsError={crowdReports.error}
+          reportingConfigured={crowdReports.configured}
+          signedIn={Boolean(DEMO_MODE ? account.user : user)}
           saved={savedIds.includes(detailVenue.id)}
           compared={compareIds.includes(detailVenue.id)}
           onClose={() => setDetailId(null)}

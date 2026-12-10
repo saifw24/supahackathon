@@ -139,6 +139,10 @@ export default function Onboarding({
         >
           <X size={20} />
         </button>
+        <p className="onboarding-description">
+          Nook helps you find cafés, libraries and workspaces in London that fit
+          the way you focus.
+        </p>
         <p className="eyebrow">
           YOUR PREFERENCES · {questionNumber} OF {steps.length}
         </p>

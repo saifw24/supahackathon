@@ -156,8 +156,27 @@ function toMinutes(time: string) {
   const [h, m] = time.split(":").map(Number);
   return h * 60 + m;
 }
+export function hasCategory(v: Venue, category: string) {
+  if (v.category === category) return true;
+  return category === "Café" && /caf[eé]/i.test(v.reported?.category ?? "");
+}
+export type UserLocation = {
+  latitude: number;
+  longitude: number;
+  accuracy: number;
+};
+export function venueDistance(v: Venue, origin: UserLocation): number {
+  return hasCoordinates(v)
+    ? distanceKm(origin.latitude, origin.longitude, v.latitude, v.longitude)
+    : Infinity;
+}
+export function nearestVenues(venues: Venue[], origin: UserLocation) {
+  return [...venues].sort(
+    (a, b) => venueDistance(a, origin) - venueDistance(b, origin),
+  );
+}
 export function matches(v: Venue, f: Filters, unknown = "", now = new Date()) {
-  if (f.category && v.category !== f.category) return false;
+  if (f.category && !hasCategory(v, f.category)) return false;
   if (f.area && v.area !== f.area) return false;
   if (f.noise && v.noise !== f.noise) return false;
   if (f.price === "free" && v.free_entry !== true) return false;
@@ -235,7 +254,8 @@ export function matchReasons(v: Venue, p: Preferences) {
     );
   if (p.budget && (v.free_entry || (v.price !== null && v.price <= p.budget)))
     r.push("Within your budget");
-  if (p.categories.includes(v.category)) r.push("A favourite kind of space");
+  if (p.categories.some((category) => hasCategory(v, category)))
+    r.push("A favourite kind of space");
   const crowd = currentCrowd(v);
   if (
     p.prefer_uncrowded &&
@@ -243,7 +263,11 @@ export function matchReasons(v: Venue, p: Preferences) {
     crowd <= 33 &&
     v.busyness_source !== "demo"
   )
-    r.push("Verified low busyness");
+    r.push(
+      v.busyness_source === "visitor_report"
+        ? "Recently reported quiet"
+        : "Verified low busyness",
+    );
   return r.slice(0, 3);
 }
 export function distanceKm(

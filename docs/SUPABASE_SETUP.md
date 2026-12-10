@@ -23,7 +23,7 @@ In **SQL Editor → New query**, open each local file below, copy its full conte
 
 **5. Optional account sync:** after the files above, run [`202612100004_optional_preference_sync.sql`](../supabase/migrations/202612100004_optional_preference_sync.sql). It adds `profiles.client_preferences`; the original owner-only RLS policy still protects it. This step does not change your imported venue data. It is safe to rerun.
 
-Skip [`seed.sql`](../supabase/seed.sql) for this transfer. It contains the original 12 fictional venues. The current browser-only crowd sandbox does not need those records in Supabase.
+The fictional seed dataset has been removed. Do not restore old demo seed files.
 
 If a query errors, stop and copy its error text. Do not continue with later files, drop tables, disable RLS or paste a different schema to work around an unexplained error. No passwords or API keys are needed to discuss the error.
 
@@ -104,3 +104,11 @@ The assistant has **not** run any SQL, signed into your project or tested actual
 The 113 available positions are **postcode centroids**, not exact entrances. They were retrieved from the public [Postcodes.io API](https://postcodes.io/docs/overview/); missing/invalid postcodes remain null. The source cache and original files are retained under `data/`.
 
 Contains Ordnance Survey data © Crown copyright and database right 2025. Contains Royal Mail data © Royal Mail copyright and database right 2025. Contains National Statistics data © Crown copyright and database right 2025. [Licence details](https://postcodes.io/docs/licences/)
+
+## Visitor busyness reports
+
+Migration `202612100005_visitor_busyness.sql` is already installed in `team supa → supahackathon` (project `ggiqtygcxerqbwzjmmqk`). Do not paste it a second time. For a fresh copy, apply it after migrations 001–004 and `venues-import.sql`. The app uses the same public URL/publishable key as optional sign-in and keeps `NEXT_PUBLIC_NOOK_MODE=demo` for browser-first preferences.
+
+Visitors read summaries without signing in. To submit they sign in with a confirmed email and confirm they are at the venue. Reports expire after 30 minutes. No visitor coordinates are sent. SQL permission, rate-limit and expiry checks are in `supabase/checks/visitor-busyness.sql`; they roll back their fixtures. No fake reports were left behind.
+
+Only the authorized project host is accepted by the application clients; localhost fixtures are allowed outside production. No provider CLI or account list is needed.

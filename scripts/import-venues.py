@@ -45,7 +45,7 @@ for index,r in enumerate(rows):
 assert len({v['id'] for v in venues})==len(venues),'Duplicate venue keys'
 (ROOT/'data/venues.json').write_text(json.dumps(venues,indent=2,ensure_ascii=False)+'\n')
 def q(value):return 'null' if value is None else str(value) if isinstance(value,(int,float)) else "'"+str(value).replace("'","''")+"'"
-sql=f'-- {len(venues)} user-supplied reports: 83 venues + {len(libraries)} university libraries.\n-- Retained UNVERIFIED in a read-only staging table.\n-- Postcode centroids are approximate; missing positions stay NULL.\n-- Run manually after migration 003. Safe to re-run for these deterministic IDs.\nbegin;\n'
+sql='begin;\n'
 for v in venues:
     vals=[q(v['id']),q(json.dumps(v['reported'],ensure_ascii=False))+'::jsonb',q(v['latitude']),q(v['longitude']),q(v['coordinate_precision']),q(v['coordinate_source'])]
     sql+='insert into public.venue_imports(id,raw_record,latitude,longitude,coordinate_precision,coordinate_source)\nvalues ('+','.join(vals)+')\non conflict(id) do update set raw_record=excluded.raw_record,latitude=excluded.latitude,longitude=excluded.longitude,coordinate_precision=excluded.coordinate_precision,coordinate_source=excluded.coordinate_source;\n'

@@ -3022,3 +3022,36 @@ h2 {
   display: block;
   text-align: left;
 }
+
+/* Category identity and observation status use separate visual channels. */
+.nook-marker { width: 36px; height: 36px; border-radius: 50%; background: var(--category-color); color: #fffdf8; border: 2px solid #fffdf8; box-shadow: 0 2px 7px #352b2626; display: grid; place-items: center; }
+.nook-marker .marker-icon { display: grid; place-items: center; }
+.nook-marker .marker-dot, .nook-marker.marker-selected .marker-dot { position: absolute; right: -2px; bottom: -1px; width: 10px; height: 10px; border: 2px solid #fffdf8; background: var(--pin-color); box-shadow: none; }
+.nook-marker.marker-selected { outline: 3px solid #b7654e55; outline-offset: 2px; z-index: 5; }
+.user-location-dot { width: 18px; height: 18px; border: 3px solid white; border-radius: 50%; background: #367bd1; box-shadow: 0 0 0 8px #367bd128, 0 2px 7px #352b2633; }
+
+.visitor-report-form { margin-top: 22px; padding: 18px; border: 1px solid var(--border); border-radius: 14px; background: var(--cream); }
+.visitor-report-form h4 {margin:0 0 8px;font-size:15px;}
+.visitor-report-form label {display:flex;gap:9px;align-items:center;margin:14px 0;font-size:14px;}
+.report-options {display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;}
+.report-options .secondary {font-size:12px;padding:8px 11px;}
+.visitor-report-form small {display:block;line-height:1.6;}
+
+.photo-credit {padding:10px 24px;margin:0;font-size:11px;line-height:1.6;color:var(--muted);background:var(--paper);}
+.photo-credit a {text-decoration:underline;text-underline-offset:2px;}
+
+.project-overview {max-width:1160px;margin:0 auto;padding:76px 36px 44px;scroll-margin-top:24px;}
+.overview-intro {max-width:690px;}
+.overview-intro h2 {font-size:clamp(30px,4vw,46px);letter-spacing:-1.6px;line-height:1.15;margin:14px 0 20px;}
+.overview-intro p,.overview-features p,.overview-footer p {color:var(--muted);font-size:15px;line-height:1.8;}
+.overview-features {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 60px;margin:42px 0;}
+.overview-features svg {color:var(--terracotta);}
+.overview-features h3 {font-size:18px;letter-spacing:-.4px;margin:12px 0 8px;}
+.overview-features p {margin:0;}
+.overview-footer {border-top:1px solid var(--border);padding-top:26px;}
+.overview-footer span {display:flex;gap:9px;align-items:center;}
+.overview-footer p {font-size:12px;max-width:850px;}
+.overview-footer a,.about-nook-link {color:var(--terracotta);font-size:13px;}
+.about-nook-link {display:block;text-align:center;padding:20px 12px 0;}
+.onboarding-description {font-size:13px;line-height:1.7;color:var(--muted);max-width:400px;margin:0 24px 16px 0;}
+@media(max-width:600px){.project-overview{padding:48px 24px 32px;}.overview-features{grid-template-columns:1fr;gap:26px;}}

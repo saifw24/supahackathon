@@ -1,0 +1,1144 @@
+{
+  "Bloomsbury Coffee House": {
+    "id": "d10e9f2b-e5d4-5111-a02a-44181eae10c8",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Store Street Espresso": {
+    "id": "1d48b030-a261-5b80-98b8-9fdf0b669d67",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "The Observatory Coffee Shop": {
+    "id": "b89dc61c-59cd-598e-a7f3-cc8d1915d7f9",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "PROJECT68": {
+    "id": "0f272597-676f-5c13-8519-4b8ea88dca46",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Blooms Coffee & Pizza": {
+    "id": "9e558ae8-9ac3-5b74-8644-4321f98817a7",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Waterstones Gower Street cafe": {
+    "id": "028468b9-363c-5438-b81e-24af51de5e87",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Camera Museum cafe": {
+    "id": "b17efac9-363a-5710-afc5-376eafb5a2c5",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Riding House Bloomsbury": {
+    "id": "2800bbcf-ffc2-5ed2-a92f-f88ee6aa2671",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "The Library Bar, Morton Hotel": {
+    "id": "e73b20cc-3118-5f49-8b6a-b8eb49f54817",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Atrium Bar & Restaurant": {
+    "id": "1497ed8c-ebee-5fdd-a8d0-ad4a879491d6",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Riding House Cafe": {
+    "id": "d729ebf1-a323-5023-9d68-7255f83998c5",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Ben's House": {
+    "id": "a9d74694-9efa-5f65-8419-5410f6752bbf",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Waterstones Tottenham Court Road cafe": {
+    "id": "98ddcef0-dc57-5824-b31d-e0e8051cc132",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Ambrose at Heal's": {
+    "id": "1f2749da-a177-517a-8f94-5d373ecd0675",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Kiss the Hippo Fitzrovia": {
+    "id": "145d2e9b-81f1-5bb6-9df3-fc51324ca172",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Kaffeine": {
+    "id": "058ff8ac-a002-58ed-9ed4-dbe6c1c2e33d",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "WatchHouse Fitzrovia": {
+    "id": "39cddfe6-3f77-50ce-8f4e-4635d637065f",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Lantana Fitzrovia": {
+    "id": "9338f735-61d1-5e7e-93bd-9cb702ebc97a",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Ole & Steen Eastcastle Street": {
+    "id": "f5972065-0be2-5ea3-9aaf-2df0149629e6",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Qima Cafe": {
+    "id": "1205dc5a-f429-5292-a0c6-dd0edf29f40a",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Costa Coffee Great Portland Street": {
+    "id": "34aea662-dafc-50cf-9cd4-4200f4d79a31",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "KIN Cafe & Restaurant": {
+    "id": "78d144fa-38a7-5e05-8415-b257cab5803a",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Caffe Presto": {
+    "id": "4d6e0b3d-845a-514b-a8bc-1d94e9048d07",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Black Street Coffee": {
+    "id": "f0cbe5d9-fa41-519e-bfa0-e8018f061f97",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Attendant Fitzrovia": {
+    "id": "bfc54c10-8838-500a-a556-92407c92a5d3",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Mortimer House Kitchen": {
+    "id": "b37617c6-4b55-5446-9a7d-bde9bfd0bcf1",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "The Newman Hotel": {
+    "id": "f950b5e5-ec8c-543b-9faa-8de97f4bc5e0",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Apple Butter Cafe Langham Place": {
+    "id": "e235b0d3-8007-5c58-9487-8026a751426a",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Caffe Nero Regent Street": {
+    "id": "a5fdfec7-0905-55f6-925c-0f56bdddb865",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "The Monocle Cafe": {
+    "id": "a1b1abf8-85f8-5faf-a5e0-2296fac895dc",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "GSQ": {
+    "id": "9885fcfd-067e-54aa-a82a-2744f9cbe4d6",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Gatsby's Room, The Beaumont": {
+    "id": "07d2084c-bd16-52da-82b8-d39a2744d9dd",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Grind Beak Street": {
+    "id": "90c76dc1-ee78-5054-8f3b-55faeef9737a",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Nessa": {
+    "id": "8a599104-3c2d-5942-9555-9764bda53a45",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Dean Street Townhouse": {
+    "id": "133aa491-4c02-5f9e-a8ee-fdc3be265c85",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Coffee Island Covent Garden": {
+    "id": "91c9315c-c9cd-5006-a096-89f216e82ba0",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Redemption Roasters Covent Garden": {
+    "id": "b432b7b6-4636-539b-a88c-1f7b57f96e52",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Apple Butter Cafe Seven Dials": {
+    "id": "ea4a1bc1-26a9-5e7f-b804-d99f6365bccb",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Prufrock Coffee": {
+    "id": "6c7ee480-6c75-57a9-8fde-f3ac713d16c3",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "FWD:Coffee Farringdon": {
+    "id": "64f44144-7171-5747-89c8-b58f6ad427e9",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Caravan King's Cross": {
+    "id": "11ea362c-848d-5c10-87c8-eaea9258026d",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Frothee": {
+    "id": "14d2bddd-0e4e-5810-bd83-b732238768f2",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Santander Work Cafe Triton Square": {
+    "id": "726f5954-0cd1-59e5-a91e-1b3a2c1ff22f",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Wellcome Collection Reading Room": {
+    "id": "9d5ee026-34af-54e7-8d39-e8802dab4142",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "British Library (public areas)": {
+    "id": "cc725923-ce2c-5c34-9e8f-594edfd24dff",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "The Wren": {
+    "id": "f0d1ffe6-96fd-539d-ae5c-b2922d14265b",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Notes Coffee St Paul's": {
+    "id": "0c6d8c32-e01e-5d30-ae39-c76d1213c88b",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Santander Work Cafe Cheapside": {
+    "id": "edfda434-9a47-5479-80ab-3a3a6e103f09",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "The Counter Lounge, Club Quarters St Paul's": {
+    "id": "f1bc06fa-acd3-5010-8253-aef8d10c5180",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Host Cafe": {
+    "id": "b996b404-955c-5f6a-bc3d-9332f8b37d5b",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Barbican Centre": {
+    "id": "0a46fa83-2fd1-51fa-9651-ed08eb993c2f",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Royal Festival Hall": {
+    "id": "f47e913c-cf24-5194-a597-3f0e9bf6ae72",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Ozone Coffee Roasters Shoreditch": {
+    "id": "b12a58c4-4415-53b7-9a0b-fad6464c0b8b",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "East Gecko Coffeehouse": {
+    "id": "acaf9b83-cade-5ba2-8a87-5cb2b6fc353c",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Project 44": {
+    "id": "8ed2be3f-9215-5867-9e94-1623834c5ee9",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Coffee Junction": {
+    "id": "3424597a-015f-58ff-8131-5902816c5104",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Sabretooth": {
+    "id": "5e86fc64-a629-51e9-97d0-dfbb9a31ec32",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Batch Baby": {
+    "id": "1e15fd6c-080c-5e70-a718-18f30a174507",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Wave": {
+    "id": "1bb348d1-6184-58df-b2af-81094257bdf5",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Market Cafe": {
+    "id": "6f377751-cd97-55e9-bf86-0358eb1df783",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Footnote": {
+    "id": "c02fb73f-68df-583c-ab3d-5d830f2317ce",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Knees Up": {
+    "id": "bfd8337b-2d1b-5d09-a7ea-c78836bb3316",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "artFix Greenwich": {
+    "id": "6db30f1a-d48c-5078-aa83-d0c6cb81fe38",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Trampoline": {
+    "id": "9f329133-1bf2-55e6-9a77-82ae0e92f705",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Blighty Coffee": {
+    "id": "6a38c9c8-95ba-517f-afad-209e7ac7bb2a",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "With Milk": {
+    "id": "b2812f13-5762-5c10-983b-6f024b754627",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Pasero": {
+    "id": "1a783a98-b95c-5aa6-8012-ca828a4088e8",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Lumberjack Camberwell": {
+    "id": "a1103e2f-9cb3-5e70-aa32-f9df7d947f1d",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Gladwell's Deli & Grocery": {
+    "id": "a2e09ba5-598b-5f04-a1a2-1ec261959c25",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Daydreamer": {
+    "id": "0fc2efb0-5742-571e-a122-7d681ebf7552",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Stir Coffee": {
+    "id": "091f9fff-49a1-5ef5-bda7-47f8b5a7757e",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Volcano Coffee Works": {
+    "id": "15629db6-2acd-5578-aab7-b684312069b9",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Bean & Hop": {
+    "id": "5bee9ab4-0ad9-5e71-9db0-8f4057e7929d",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Juliet's Quality Foods": {
+    "id": "1b9edf1b-18d8-54da-a959-cac7ba1c9a5c",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "WatchHouse Battersea Power Station": {
+    "id": "4ec6d494-79c9-5990-85eb-15da3811f79a",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Chestnut Bakery Belgravia": {
+    "id": "8f401f7e-9240-55a3-af56-1cdc4e51bfbe",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "New Forms": {
+    "id": "1a1bb116-9b2a-581a-acd7-a18d47332924",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Santander Work Cafe Kensington": {
+    "id": "98b5901c-e9b0-59cd-9e2c-e8ef8d891f7b",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Mawi Cafe": {
+    "id": "450b7709-78a9-5ba0-b369-5c18b9564635",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "The Rug": {
+    "id": "2e348a4e-d3b5-57a9-9d7b-a6dc795c12b0",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "The Elder Press Cafe": {
+    "id": "942e2692-9409-5b1a-a86c-afeaab767e79",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Artisan Ealing": {
+    "id": "902287a3-3ba4-5d8a-ae63-9d09db9ae9b8",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "Momentum": {
+    "id": "d2b7e78d-a27b-54f3-85b7-32814eecbde9",
+    "university": null,
+    "university_id": null,
+    "recommendation_block": null,
+    "access": "public"
+  },
+  "UCL Main Library": {
+    "id": "29224f94-3ce3-5553-baaf-722d26a17184",
+    "university": "UCL",
+    "university_id": "local-f8a1af85-15d6-5494-bf69-fd340ad3f5be",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "UCL Science Library": {
+    "id": "0b6c9dde-0056-5963-aad1-5b646ee620de",
+    "university": "UCL",
+    "university_id": "local-f8a1af85-15d6-5494-bf69-fd340ad3f5be",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "UCL Student Centre": {
+    "id": "16803fdf-24ed-5ef8-a6f8-12d853ddcfef",
+    "university": "UCL",
+    "university_id": "local-f8a1af85-15d6-5494-bf69-fd340ad3f5be",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "UCL Cruciform Hub": {
+    "id": "cf34140a-a9f4-52b1-952d-f390ae38d360",
+    "university": "UCL",
+    "university_id": "local-f8a1af85-15d6-5494-bf69-fd340ad3f5be",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "UCL Bartlett Library": {
+    "id": "b32f0677-1ee6-51d4-88d2-ff1effddd203",
+    "university": "UCL",
+    "university_id": "local-f8a1af85-15d6-5494-bf69-fd340ad3f5be",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "UCL Institute of Archaeology Library": {
+    "id": "11081356-a37a-579e-bdec-6fa8811d978f",
+    "university": "UCL",
+    "university_id": "local-f8a1af85-15d6-5494-bf69-fd340ad3f5be",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "UCL IOE Library": {
+    "id": "a29f7da0-903c-5cbf-9645-cc5b27398fc1",
+    "university": "UCL",
+    "university_id": "local-f8a1af85-15d6-5494-bf69-fd340ad3f5be",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "UCL SSEES Library": {
+    "id": "0864af91-8443-59b8-9bf5-5411e70474a7",
+    "university": "UCL",
+    "university_id": "local-f8a1af85-15d6-5494-bf69-fd340ad3f5be",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "UCL School of Pharmacy Library": {
+    "id": "304b14f1-79d1-58c7-b3f3-c2520f79ea81",
+    "university": "UCL",
+    "university_id": "local-f8a1af85-15d6-5494-bf69-fd340ad3f5be",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "UCL Queen Square Library (Institute of Neurology)": {
+    "id": "c7a90ac1-dd75-58d4-b840-60d5017b208a",
+    "university": "UCL",
+    "university_id": "local-f8a1af85-15d6-5494-bf69-fd340ad3f5be",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "UCL GOS Institute of Child Health Library": {
+    "id": "12e26a6e-577f-5121-82e5-d05ed80edb9f",
+    "university": "UCL",
+    "university_id": "local-f8a1af85-15d6-5494-bf69-fd340ad3f5be",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "UCL Language & Speech Science Library": {
+    "id": "7cf4328f-c4e9-5d3e-a4c0-72d6f9b4e599",
+    "university": "UCL",
+    "university_id": "local-f8a1af85-15d6-5494-bf69-fd340ad3f5be",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "UCL Special Collections": {
+    "id": "0e4945e7-1af2-57b6-b86a-e0fcc2eaabd2",
+    "university": "UCL",
+    "university_id": "local-f8a1af85-15d6-5494-bf69-fd340ad3f5be",
+    "recommendation_block": "Research, appointment or postgraduate eligibility is not established by these demo preferences. Check the reported access requirements.",
+    "access": "university"
+  },
+  "Joint Library of Ophthalmology (Moorfields/UCL)": {
+    "id": "25f91a6a-0747-5112-8ebf-3ecbd6ee6a80",
+    "university": "UCL",
+    "university_id": "local-f8a1af85-15d6-5494-bf69-fd340ad3f5be",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "UCL Royal Free Hospital Medical Library": {
+    "id": "de9e62b0-ea7d-53d7-8139-0241e4719951",
+    "university": "UCL",
+    "university_id": "local-f8a1af85-15d6-5494-bf69-fd340ad3f5be",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "UCL Whittington Health Library": {
+    "id": "1dc630a5-3801-56a4-a385-bfc7aa299048",
+    "university": "UCL",
+    "university_id": "local-f8a1af85-15d6-5494-bf69-fd340ad3f5be",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "UCL Institute of Orthopaedics Library": {
+    "id": "d658b8f0-0f72-51dc-b55e-d6bcdd9f2a16",
+    "university": "UCL",
+    "university_id": "local-f8a1af85-15d6-5494-bf69-fd340ad3f5be",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "UCL East Library": {
+    "id": "76d56de2-e215-5022-bdf5-9bde0a7ff46c",
+    "university": "UCL",
+    "university_id": "local-f8a1af85-15d6-5494-bf69-fd340ad3f5be",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "Maughan Library": {
+    "id": "bff96b64-15e8-5a51-bac4-f3a56c1f28ec",
+    "university": "King's College London",
+    "university_id": "local-8ebbfe88-374d-537e-8a0f-1cdc50892812",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "Foyle Special Collections Library": {
+    "id": "a2eaa5f8-87e4-5a00-b065-f4397d5a881c",
+    "university": "King's College London",
+    "university_id": "local-8ebbfe88-374d-537e-8a0f-1cdc50892812",
+    "recommendation_block": "Research, appointment or postgraduate eligibility is not established by these demo preferences. Check the reported access requirements.",
+    "access": "university"
+  },
+  "King's Archives": {
+    "id": "c090808e-92f7-5bab-8362-a26cac8a16c1",
+    "university": "King's College London",
+    "university_id": "local-8ebbfe88-374d-537e-8a0f-1cdc50892812",
+    "recommendation_block": "Research, appointment or postgraduate eligibility is not established by these demo preferences. Check the reported access requirements.",
+    "access": "university"
+  },
+  "New Hunt's House Library": {
+    "id": "5d3c01dd-f9d4-5ff2-b673-a48348c81bd3",
+    "university": "King's College London",
+    "university_id": "local-8ebbfe88-374d-537e-8a0f-1cdc50892812",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "Wills Library": {
+    "id": "84c538dd-4053-5362-bf5e-cdadcb140fae",
+    "university": "King's College London",
+    "university_id": "local-8ebbfe88-374d-537e-8a0f-1cdc50892812",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "Franklin-Wilkins Library": {
+    "id": "986074fe-be62-5dd3-ab04-2eeaf85c37a0",
+    "university": "King's College London",
+    "university_id": "local-8ebbfe88-374d-537e-8a0f-1cdc50892812",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "St Thomas' House Library": {
+    "id": "6438a08a-cade-59bd-9063-3edade836a8a",
+    "university": "King's College London",
+    "university_id": "local-8ebbfe88-374d-537e-8a0f-1cdc50892812",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "Weston Education Centre Library": {
+    "id": "5cec1f0d-e3f6-57e2-bc0f-7f409574b273",
+    "university": "King's College London",
+    "university_id": "local-8ebbfe88-374d-537e-8a0f-1cdc50892812",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "IoPPN Library": {
+    "id": "5762ded1-1ca3-5d17-ab4d-61fde8ba6b1d",
+    "university": "King's College London",
+    "university_id": "local-8ebbfe88-374d-537e-8a0f-1cdc50892812",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "Abdus Salam Library (South Kensington)": {
+    "id": "cb44750b-4156-5ff4-8293-bacf67b600dd",
+    "university": "Imperial College London",
+    "university_id": "local-fdc9d874-a22e-5a16-8559-3169b50242d1",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "Charing Cross Campus Library": {
+    "id": "222e868e-b5ee-5452-9012-88e30d8cdb2b",
+    "university": "Imperial College London",
+    "university_id": "local-fdc9d874-a22e-5a16-8559-3169b50242d1",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "Chelsea and Westminster Campus Library": {
+    "id": "375041e5-4f94-5e82-958d-14528a0ab669",
+    "university": "Imperial College London",
+    "university_id": "local-fdc9d874-a22e-5a16-8559-3169b50242d1",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "Hammersmith Campus Library": {
+    "id": "af162050-fb11-5297-be1b-e8b324962170",
+    "university": "Imperial College London",
+    "university_id": "local-fdc9d874-a22e-5a16-8559-3169b50242d1",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "Royal Brompton Campus Library": {
+    "id": "765c1172-484e-506b-a035-a3f702554b8e",
+    "university": "Imperial College London",
+    "university_id": "local-fdc9d874-a22e-5a16-8559-3169b50242d1",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "St Mary's Campus Library": {
+    "id": "0df3b6e8-f2eb-5dd1-84ac-82fcbe6fbe31",
+    "university": "Imperial College London",
+    "university_id": "local-fdc9d874-a22e-5a16-8559-3169b50242d1",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "Silwood Park Library": {
+    "id": "f9d98c37-03cc-5232-b1e7-1f2e0f6c3c94",
+    "university": "Imperial College London",
+    "university_id": "local-fdc9d874-a22e-5a16-8559-3169b50242d1",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "Mile End Library": {
+    "id": "29a53223-1dbf-5320-9977-1a27d40db21c",
+    "university": "Queen Mary University of London",
+    "university_id": "local-ad0b0eb3-c8e4-5804-9cd4-5cc3e0b058a8",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "Whitechapel Library": {
+    "id": "88753aa6-2716-5c67-8aab-a0cbdbe89cfb",
+    "university": "Queen Mary University of London",
+    "university_id": "local-ad0b0eb3-c8e4-5804-9cd4-5cc3e0b058a8",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "West Smithfield Library": {
+    "id": "4514843c-0ab3-543b-95a4-19a166dbac12",
+    "university": "Queen Mary University of London",
+    "university_id": "local-ad0b0eb3-c8e4-5804-9cd4-5cc3e0b058a8",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "The Hive (QM study space)": {
+    "id": "e7f0cad3-d89d-58dc-b755-315eed28f8dc",
+    "university": "Queen Mary University of London",
+    "university_id": "local-ad0b0eb3-c8e4-5804-9cd4-5cc3e0b058a8",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "Canalside (QM study space)": {
+    "id": "b8aeb1d3-5eac-53d1-99f3-3b632bc2ee6e",
+    "university": "Queen Mary University of London",
+    "university_id": "local-ad0b0eb3-c8e4-5804-9cd4-5cc3e0b058a8",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "Graduate Centre 7th floor study space": {
+    "id": "950de265-9bed-5659-8b34-759f4f87f885",
+    "university": "Queen Mary University of London",
+    "university_id": "local-ad0b0eb3-c8e4-5804-9cd4-5cc3e0b058a8",
+    "recommendation_block": "Research, appointment or postgraduate eligibility is not established by these demo preferences. Check the reported access requirements.",
+    "access": "university"
+  },
+  "Senate House Library": {
+    "id": "de44a3cf-36e2-56c7-9bb7-472d82c317f6",
+    "university": "University of London",
+    "university_id": "local-488d0374-72f2-5def-a931-856314dcda2e",
+    "recommendation_block": null,
+    "access": "membership"
+  },
+  "Institute of Historical Research Library": {
+    "id": "e740edb5-47e1-543d-a566-23187a98777c",
+    "university": "University of London (SAS)",
+    "university_id": "local-fb8d81f6-1028-5d19-9fab-2ff8d6ab2948",
+    "recommendation_block": "Research, appointment or postgraduate eligibility is not established by these demo preferences. Check the reported access requirements.",
+    "access": "university"
+  },
+  "Institute of Classical Studies Library": {
+    "id": "a3da2911-c776-5269-a2f7-48e4f9b74fed",
+    "university": "University of London (SAS)",
+    "university_id": "local-fb8d81f6-1028-5d19-9fab-2ff8d6ab2948",
+    "recommendation_block": "Research, appointment or postgraduate eligibility is not established by these demo preferences. Check the reported access requirements.",
+    "access": "university"
+  },
+  "Institute of Advanced Legal Studies Library": {
+    "id": "ee0106f0-ba5a-5ba8-97fb-4f36825dd93c",
+    "university": "University of London (SAS)",
+    "university_id": "local-fb8d81f6-1028-5d19-9fab-2ff8d6ab2948",
+    "recommendation_block": "Research, appointment or postgraduate eligibility is not established by these demo preferences. Check the reported access requirements.",
+    "access": "university"
+  },
+  "Warburg Institute Library": {
+    "id": "23243577-cb64-5bb2-a6e9-ece4695913d2",
+    "university": "University of London (SAS)",
+    "university_id": "local-fb8d81f6-1028-5d19-9fab-2ff8d6ab2948",
+    "recommendation_block": "Research, appointment or postgraduate eligibility is not established by these demo preferences. Check the reported access requirements.",
+    "access": "university"
+  },
+  "LSE Library": {
+    "id": "3ff0015f-1dd8-5871-95cc-ee22c817674d",
+    "university": "LSE",
+    "university_id": "local-1a35737a-bf54-5b8c-a4b6-1f624fd7c053",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "SOAS Library": {
+    "id": "dac85ca1-35aa-5e5e-befa-21ff684bcc72",
+    "university": "SOAS",
+    "university_id": "local-136bf07a-cb05-5ad3-95a7-c8f179ec95aa",
+    "recommendation_block": null,
+    "access": "membership"
+  },
+  "Birkbeck Library": {
+    "id": "e00a7889-fafc-58fe-9b5b-0fe6692c767f",
+    "university": "Birkbeck",
+    "university_id": "local-c8886024-00e0-5129-9b15-6c6b92f00990",
+    "recommendation_block": null,
+    "access": "university"
+  },
+  "LSHTM Library": {
+    "id": "3747b315-87db-55db-8612-a05f6a9fe068",
+    "university": "LSHTM",
+    "university_id": "local-1e44f12f-dde2-52cd-ac59-8f0512f2237a",
+    "recommendation_block": "Research, appointment or postgraduate eligibility is not established by these demo preferences. Check the reported access requirements.",
+    "access": "university"
+  },
+  "Courtauld Library (Vernon Square)": {
+    "id": "c66c5ccb-3273-5027-83aa-bad9113e2814",
+    "university": "Courtauld Institute",
+    "university_id": "local-7957cc97-7a75-54d3-8cf8-e1b1c7e6f57d",
+    "recommendation_block": null,
+    "access": "booking"
+  },
+  "Goldsmiths Library": {
+    "id": "6fa4dbca-08f0-5c7e-ae47-4400bb199a12",
+    "university": "Goldsmiths",
+    "university_id": "local-7100689d-bb37-5d8f-acb3-1cf52f25f030",
+    "recommendation_block": null,
+    "access": "membership"
+  },
+  "Westminster Reference Library": {
+    "id": "544459a1-fca8-56d3-8137-e909384d862c"
+  },
+  "Charing Cross Library": {
+    "id": "7a1461cb-64bd-59b5-adfc-bd69ca765ab0"
+  },
+  "Mayfair Library": {
+    "id": "f2df540d-2cf1-5862-b4f5-900cac834f32"
+  },
+  "Pancras Square Library": {
+    "id": "f7d4bc3d-99f3-55f8-b154-0c4ffef4530c"
+  },
+  "Marylebone Library": {
+    "id": "bde04760-1f32-5980-84ac-bf366a5102dc"
+  },
+  "Paddington Library": {
+    "id": "c1722b72-9993-58c8-84e5-ef34a5234b4e"
+  },
+  "Victoria Library": {
+    "id": "3115de66-111f-5ec8-9bc5-bb417a531ca6"
+  },
+  "Pimlico Library": {
+    "id": "73d2d690-21bb-58d3-9e79-b510a9f0adad"
+  },
+  "Brompton Library": {
+    "id": "352af0ec-5d7f-569d-b8a5-b93e473ce264"
+  },
+  "Kensington Central Library": {
+    "id": "caed631a-687a-5c4f-8ed8-002caa8dc739"
+  },
+  "Chelsea Library": {
+    "id": "3822f7dd-6fec-5d2c-8b13-ef28d4091c5a"
+  },
+  "Barbican Library": {
+    "id": "2db8c084-5630-5fa0-9916-19a2087ac29a"
+  },
+  "Shoe Lane Library": {
+    "id": "624103d6-0ff9-59bc-8532-7bbc6d1f33c0"
+  },
+  "Artizan Street Library": {
+    "id": "8de90bc0-4d38-58b0-a9bd-311d48e98243"
+  },
+  "Holborn Library": {
+    "id": "4590726c-7b37-5d7d-85b9-99e23ec51e2a"
+  },
+  "WeWork 8 Devonshire Square": {
+    "id": "3624336b-e243-52ec-9430-dc944737a9cf"
+  },
+  "WeWork 3 Waterhouse Square": {
+    "id": "9fce122c-d9fd-5a1f-b68d-05fc8368dcc6"
+  },
+  "WeWork Moor Place": {
+    "id": "5c56bbad-8c52-51cd-b893-06d25df5c89a"
+  },
+  "WeWork Aviation House": {
+    "id": "392cecda-a314-569a-9a49-4aa7103379e9"
+  },
+  "WeWork 123 Buckingham Palace Road": {
+    "id": "1a6d96d4-b572-5b24-af2e-e08ce26647f9"
+  },
+  "WeWork Aldwych House": {
+    "id": "a55fd930-146a-5525-b957-2b3604c6f798"
+  },
+  "WeWork 1 St Katharine's Way": {
+    "id": "5bc55aac-998f-5931-a7e3-6fc728535482"
+  },
+  "WeWork Medius House": {
+    "id": "46758130-f894-5124-a194-f746837695b3"
+  },
+  "WeWork 33 Queen Street": {
+    "id": "1faeaf77-bcda-5bd7-911c-4e8fa7b56289"
+  },
+  "WeWork The Monument": {
+    "id": "ce7a4681-c8cd-5a4f-8c86-39c6663214c6"
+  },
+  "WeWork 16 Great Chapel Street": {
+    "id": "40054db0-ee9c-5a15-a025-0c1515342dce"
+  },
+  "WeWork North West House": {
+    "id": "5f310c30-8325-59de-9f41-9c7cd4b23710"
+  },
+  "WeWork 2 Minster Court": {
+    "id": "190f97ab-b64d-5e3e-92c8-0d76f3cd56a4"
+  },
+  "WeWork 120 Moorgate": {
+    "id": "b5e7c652-81b4-5fd8-8c3c-48a3b064e798"
+  },
+  "WeWork 1 Waterhouse Square": {
+    "id": "9de0dd98-ded3-5737-bc13-8f69acd1288c"
+  },
+  "WeWork Kings Place": {
+    "id": "2525aad8-aad6-5a39-85d6-727de4b3fbb7"
+  },
+  "WeWork 26 Hatton Garden": {
+    "id": "071a47d4-55e8-5368-b2ee-9f9078cf1435"
+  },
+  "WeWork 10 Devonshire Square": {
+    "id": "1aed759f-3959-57b3-8357-f59f8ce134b3"
+  },
+  "WeWork 77 Leadenhall Street": {
+    "id": "4d6341ba-f368-5500-86e7-da0bb0e792fb"
+  },
+  "The Standard - Library Lounge": {
+    "id": "3d415174-c071-5c60-8343-511c49e4bb49"
+  },
+  "The Hoxton, Holborn": {
+    "id": "1b9562d8-1f2b-5cd9-8251-3edfdf0ef949"
+  },
+  "The Hoxton, Shoreditch": {
+    "id": "93c9d276-4522-56fc-8acb-e5820d16dda0"
+  },
+  "The Hoxton, Southwark (Working From_)": {
+    "id": "5ef6f89d-11de-5501-bd2d-4f5add320a92"
+  },
+  "One Hundred Shoreditch": {
+    "id": "8393f4f4-57f8-57d9-b9ab-3d260afc0064"
+  },
+  "citizenM London Bankside": {
+    "id": "ccba44ee-ecd6-5b72-ac95-7a90df1572f1"
+  },
+  "citizenM Tower of London": {
+    "id": "41468c68-1c0a-57cd-b476-f8f54dfb42d7"
+  },
+  "Starbucks Southbank Place": {
+    "id": "a9b0c61e-4ac4-5384-84ca-15dd37658d77"
+  },
+  "Grind Waterloo": {
+    "id": "97269824-9dcb-53a2-be45-41a080952628"
+  },
+  "Caffe Nero OXO Tower Wharf": {
+    "id": "f5e1d20c-ddc4-5837-b7eb-c98037ade294"
+  },
+  "Black Sheep Coffee South Bank Central": {
+    "id": "55c9b20e-2986-5db0-bc33-352b6c094b63"
+  },
+  "BFI Cafe": {
+    "id": "8e5d6846-b340-52ff-bd25-5a530ed6ce2c"
+  },
+  "Hayward Gallery Cafe": {
+    "id": "ab16e376-ca48-58e8-b19a-ca5d09ed2f8a"
+  },
+  "National Theatre foyers": {
+    "id": "245653cb-6e2a-5c66-8762-e56a2945b603"
+  },
+  "BFI Reuben Library": {
+    "id": "6fa5392a-9680-5a6f-b25f-d7a55d1b6060"
+  },
+  "V&A cafe and National Art Library": {
+    "id": "09eb6ba7-9be2-5d59-82a8-ec38edc64ec8"
+  },
+  "Wallace Collection - Courtyard cafe": {
+    "id": "4e2ab61f-8e36-5713-940d-9d0a3723d6b3"
+  },
+  "British Museum study/reading areas": {
+    "id": "b674854b-83d4-57e5-81be-ad63010aca19"
+  },
+  "Charles Dickens Museum - Garden Cafe": {
+    "id": "916b20ab-7fd0-5e4e-9b26-c4820a113de1"
+  },
+  "Garden Museum cafe": {
+    "id": "7d2205d0-8868-588c-a3fe-49895afd938f"
+  },
+  "Serpentine North (Chucs cafe)": {
+    "id": "d510955a-a4c4-5a43-9f0f-cbbebc97110e"
+  },
+  "Fortnum & Mason (cafe areas)": {
+    "id": "854377f9-ccea-5f2c-8c24-ad721ce77d7c"
+  },
+  "Harvey Nichols Fifth Floor Cafe": {
+    "id": "dadff9c9-7203-551f-8c5a-8d8a19694ffb"
+  },
+  "Foyles Cafe": {
+    "id": "69c6d2b2-f659-5516-b9de-27e0452ef86f"
+  },
+  "Drink, Shop & Do": {
+    "id": "184d16b8-0ab3-5447-8716-e76b27e62bc6"
+  },
+  "Look Mum No Hands!": {
+    "id": "6ff51e57-be36-57db-ab4e-747878cd06e2"
+  },
+  "TAP Coffee No.193": {
+    "id": "23e6c651-ef09-51b3-8680-31041365df00"
+  },
+  "Java Whiskers Marylebone": {
+    "id": "eaf12d6b-26cd-5be5-b97c-ad93da04a7ad"
+  },
+  "Workshop Coffee Marylebone": {
+    "id": "0927fbe1-8fde-5005-9abb-2e0c7b5126c8"
+  },
+  "Spiritland King's Cross": {
+    "id": "f9f71a17-6485-56f3-8d1f-0a0ccb130d92"
+  },
+  "Southwark Playhouse bar": {
+    "id": "12fd793c-3717-502e-a6fa-cf586ebbdffa"
+  },
+  "Camden Collective": {
+    "id": "1caae1af-8ad5-532c-82b1-06647862f5db"
+  },
+  "Canova Hall Brixton": {
+    "id": "7098da85-d6f5-57da-aa05-c2d1ba3a4be2"
+  },
+  "Peckham Levels": {
+    "id": "346bed7e-9df4-579e-a9cb-e88b7799e022"
+  }
+}

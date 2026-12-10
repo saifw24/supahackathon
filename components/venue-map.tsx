@@ -3,33 +3,44 @@ import { useEffect, useRef, useState } from "react";
 import type { Map as MapLibreMap, Marker, GeoJSONSource } from "maplibre-gl";
 import { Layers2, LocateFixed, Minus, Plus } from "lucide-react";
 import type { Bounds, Venue } from "@/lib/types";
-import { crowdColor, currentCrowd, hasCoordinates } from "@/lib/discovery";
+import {
+  crowdColor,
+  currentCrowd,
+  hasCoordinates,
+  type UserLocation,
+} from "@/lib/discovery";
 import "maplibre-gl/dist/maplibre-gl.css";
 interface Props {
   venues: Venue[];
+  origin: UserLocation | null;
+  onLocation: (location: UserLocation) => void;
+  onLocationError: (message: string) => void;
   selected: string | null;
   hovered: string | null;
   onSelect: (id: string) => void;
   onBounds: (b: Bounds) => void;
   heat: boolean;
   onHeat: (v: boolean) => void;
-  simulated: boolean;
 }
 export default function VenueMap({
   venues,
+  origin,
+  onLocation,
+  onLocationError,
   selected,
   hovered,
   onSelect,
   onBounds,
   heat,
   onHeat,
-  simulated,
 }: Props) {
   const container = useRef<HTMLDivElement>(null),
     map = useRef<MapLibreMap | null>(null);
   const markers = useRef<{ marker: Marker; venue: Venue }[]>([]);
   const latest = useRef({ onBounds, onSelect, venues, selected, hovered });
   const fitted = useRef(false);
+  const userMarker = useRef<Marker | null>(null);
+  const [locating, setLocating] = useState(false);
   const [ready, setReady] = useState(0),
     [error, setError] = useState(false);
   useEffect(() => {
@@ -141,6 +152,7 @@ export default function VenueMap({
       active = false;
       markers.current.forEach((m) => m.marker.remove());
       markers.current = [];
+      userMarker.current?.remove();
       map.current?.remove();
       map.current = null;
     };
@@ -167,7 +179,30 @@ export default function VenueMap({
         button.dataset.venueId = v.id;
         const dot = document.createElement("span");
         dot.className = "marker-dot";
-        button.append(dot);
+        const colors: Record<string, string> = {
+          Café: "#B7654E",
+          Library: "#678678",
+          Coworking: "#7585A0",
+          "Hotel lounge": "#AE8B55",
+        };
+        button.style.setProperty(
+          "--category-color",
+          colors[v.category] || "#958578",
+        );
+        const paths: Record<string, string> = {
+          Café: '<path d="M18 8h1a4 4 0 0 1 0 8h-1M3 8h15v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4ZM6 1v3M10 1v3M14 1v3"/>',
+          Library:
+            '<path d="M12 7v14M3 3h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v17h-5a4 4 0 0 0-4 1 4 4 0 0 0-4-1H3Z"/>',
+          Coworking:
+            '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+          "Hotel lounge":
+            '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01"/>',
+        };
+        const icon = document.createElement("span");
+        icon.className = "marker-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.innerHTML = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths[v.category] || paths["Café"]}</svg>`;
+        button.append(icon, dot);
         button.addEventListener("click", () => latest.current.onSelect(v.id));
         const marker = new L.Marker({ element: button })
           .setLngLat([v.longitude, v.latitude])
@@ -223,25 +258,56 @@ export default function VenueMap({
         ),
     );
   }, [selected, hovered, venues, ready]);
-  function recenter() {
-    if (!map.current) return;
-    const points = latest.current.venues.filter(hasCoordinates);
-    if (!points.length) {
-      map.current.flyTo({ center: [-0.127, 51.518], zoom: 11.3 });
+  useEffect(() => {
+    if (!origin || !map.current) return;
+    let active = true;
+    void import("maplibre-gl").then((L) => {
+      if (!active || !map.current) return;
+      userMarker.current?.remove();
+      const dot = document.createElement("div");
+      dot.className = "user-location-dot";
+      dot.setAttribute("role", "img");
+      dot.setAttribute("aria-label", "Your current location");
+      userMarker.current = new L.Marker({ element: dot })
+        .setLngLat([origin.longitude, origin.latitude])
+        .addTo(map.current);
+      fitted.current = true;
+      map.current.flyTo({
+        center: [origin.longitude, origin.latitude],
+        zoom: 14.2,
+        duration: 800,
+      });
+    });
+    return () => {
+      active = false;
+    };
+  }, [origin, ready]);
+  function locate() {
+    if (!navigator.geolocation) {
+      onLocationError(
+        "This browser cannot share your location. Search an area instead.",
+      );
       return;
     }
-    const lngs = points.map((v) => v.longitude),
-      lats = points.map((v) => v.latitude);
-    map.current.fitBounds(
-      [
-        [Math.min(...lngs), Math.min(...lats)],
-        [Math.max(...lngs), Math.max(...lats)],
-      ],
-      {
-        padding: { top: 85, bottom: 100, left: 55, right: 55 },
-        maxZoom: 13,
-        duration: 450,
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        setLocating(false);
+        onLocation({
+          latitude: coords.latitude,
+          longitude: coords.longitude,
+          accuracy: coords.accuracy,
+        });
       },
+      (error) => {
+        setLocating(false);
+        onLocationError(
+          error.code === 1
+            ? "Location access was denied. Allow location in your browser settings, then try again."
+            : "Your location couldn’t be found. Try again or search an area.",
+        );
+      },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 },
     );
   }
   return (
@@ -268,7 +334,9 @@ export default function VenueMap({
             <Layers2 size={15} /> Busyness
           </button>
         </div>
-        <span className="map-area">London</span>
+        <span className="map-area">
+          {locating ? "Finding you…" : origin ? "Around you" : "London"}
+        </span>
       </div>
       {error && (
         <div className="tile-warning">
@@ -277,7 +345,12 @@ export default function VenueMap({
         </div>
       )}
       <div className="map-tools">
-        <button aria-label="Recenter map" onClick={recenter}>
+        <button
+          aria-label="Use my location"
+          title="Use my location · nearest first"
+          disabled={locating}
+          onClick={locate}
+        >
           <LocateFixed size={18} />
         </button>
         <div>
@@ -290,9 +363,7 @@ export default function VenueMap({
         </div>
       </div>
       <div className="map-legend">
-        <div className="legend-title">
-          {simulated ? "Busyness · Demo" : "Venue busyness"}
-        </div>
+        <div className="legend-title">Venue busyness</div>
         <div className="legend-items">
           {[
             ["#57966C", "Low"],

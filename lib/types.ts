@@ -48,6 +48,9 @@ export interface Venue {
   coordinate_precision?: "postcode" | "exact" | "unknown" | "fictional";
   coordinate_source?: string | null;
   source_urls?: string[];
+  official_details?: Record<string, string>;
+  official_source?: string;
+  official_checked_at?: string;
   reported?: Partial<Record<string, string>>;
   recommendation_block?: string | null;
   stay_minutes: number | null;
@@ -61,6 +64,7 @@ export interface Venue {
   google_place_id: string | null;
   is_demo: boolean;
   image_variant: number;
+  busyness_report_count?: number;
   busyness_score?: number | null;
   busyness_source?: string | null;
   busyness_observed_at?: string | null;

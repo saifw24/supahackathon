@@ -1,5 +1,7 @@
 import Image from "next/image";
+import { venuePhoto, venueGraphic } from "@/lib/venue-photos";
 import { ArrowUpRight, X } from "lucide-react";
+import { venueFact } from "@/lib/venue-facts";
 import { Venue } from "@/lib/types";
 import {
   ACCESS_LABELS,
@@ -27,7 +29,7 @@ export default function Compare({
     ["Type", (v) => v.category],
     ["Price", priceLabel],
     ["Access", (v) => ACCESS_LABELS[v.access]],
-    ["Noise", (v) => v.noise ?? "Unknown"],
+    ["Noise", (v) => venueFact(v, "noise") || v.noise || "Unknown"],
     ["Loud music", (v) => bool(v.loud_music)],
     ["Wi-Fi available", (v) => bool(v.wifi_available ?? v.free_wifi)],
     ["Free Wi-Fi", (v) => bool(v.free_wifi)],
@@ -42,8 +44,8 @@ export default function Compare({
               ? "Fictional"
               : "Catalog position",
     ],
-    ["Laptops", (v) => bool(v.laptops_allowed)],
-    ["Stay", stayLabel],
+    ["Laptops", (v) => venueFact(v, "laptops") || bool(v.laptops_allowed)],
+    ["Stay", (v) => venueFact(v, "time_limit") || stayLabel(v)],
     [
       "Opening",
       (v) => {
@@ -77,9 +79,8 @@ export default function Compare({
           </button>
         </div>
         <p className="compare-intro">
-          {venues.some((v) => v.is_demo)
-            ? "Fictional spaces for preview. Simulated values are never live."
-            : "Compare price, facilities and access. Check entry requirements before visiting."}
+          Compare price, facilities and access. Check entry requirements before
+          visiting.
         </p>
         <div className="compare-scroll">
           <table className="compare-table">
@@ -92,8 +93,8 @@ export default function Compare({
                   <th key={v.id}>
                     <div className="compare-image">
                       <Image
-                        src={`/space-${v.image_variant}.svg`}
-                        alt="Interior illustration"
+                        src={venuePhoto(v)?.src || venueGraphic(v)}
+                        alt={venuePhoto(v)?.alt || "Venue illustration"}
                         fill
                         sizes="220px"
                       />
@@ -169,6 +170,13 @@ export default function Compare({
             </tbody>
           </table>
         </div>
+        <p className="photo-credit">
+          Photo sources and licences are available in each venue’s details and{" "}
+          <a href="/photo-credits" target="_blank" rel="noreferrer">
+            photo credits
+          </a>
+          .
+        </p>
       </section>
     </div>
   );

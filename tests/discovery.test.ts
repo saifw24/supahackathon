@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { DEMO_VENUES, simulatedScore } from "../lib/demo";
+import { DEMO_VENUES, simulatedScore } from "./fixtures/venues";
 import {
   crowdColor,
   currentCrowd,

@@ -1,6 +1,6 @@
 import { DEFAULT_PREFERENCES, Preferences, Venue, CATEGORIES } from "./types";
 import universities from "../data/universities.json";
-import { currentCrowd, eligible } from "./discovery";
+import { currentCrowd, eligible, hasCategory } from "./discovery";
 export const PREFERENCES_KEY = "nook.preferences.v1";
 export const SAVED_KEY = "nook.saved.v1";
 export function readPreferences(raw: string | null): Preferences {
@@ -50,7 +50,11 @@ export function preferenceScore(v: Venue, p: Preferences): number {
     (v.free_entry === true || (v.price !== null && v.price <= p.budget))
   )
     score += 20;
-  if (p.categories.length && p.categories.includes(v.category)) score += 15;
+  if (
+    p.categories.length &&
+    p.categories.some((category) => hasCategory(v, category))
+  )
+    score += 15;
   const crowd = currentCrowd(v);
   if (
     p.prefer_uncrowded &&

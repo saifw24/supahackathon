@@ -9,6 +9,8 @@ const cloud = new Map(),
   forbidden = [],
   errors = [];
 let failWrites = false;
+let failReports = false;
+const visitorReports = new Map();
 const A = "11111111-1111-4111-8111-111111111111",
   B = "22222222-2222-4222-8222-222222222222";
 function user(id) {
@@ -83,6 +85,35 @@ async function routeApi(route) {
       status: 204,
       headers: { "access-control-allow-origin": "*" },
     });
+  if (u.pathname === "/rest/v1/rpc/current_visitor_busyness")
+    return reply([...visitorReports.values()]);
+  if (u.pathname === "/rest/v1/rpc/submit_visitor_report") {
+    assert.ok(sub(r), "Reports require an authenticated session");
+    const body = r.postDataJSON();
+    assert.deepEqual(Object.keys(body).sort(), [
+      "p_present",
+      "p_score",
+      "p_venue_id",
+    ]);
+    assert.equal(body.p_present, true);
+    if (failReports)
+      return reply(
+        {
+          message: "Please wait a minute before another report.",
+          code: "P0001",
+        },
+        400,
+      );
+    const now = Date.now();
+    visitorReports.set(body.p_venue_id, {
+      venue_id: body.p_venue_id,
+      score: body.p_score,
+      report_count: 1,
+      observed_at: new Date(now).toISOString(),
+      expires_at: new Date(now + 1800000).toISOString(),
+    });
+    return reply(null);
+  }
   if (u.pathname === "/rest/v1/profiles") {
     const id = sub(r);
     assert.ok(
@@ -192,6 +223,48 @@ try {
       )
     ).preferences.areas.includes("Soho"),
   );
+  await one.page
+    .getByRole("button", { name: "View Bloomsbury Coffee House", exact: true })
+    .click();
+  const crowdDialog = one.page.getByRole("dialog");
+  assert.equal(
+    await crowdDialog
+      .getByRole("button", { name: "Not too busy", exact: true })
+      .isDisabled(),
+    true,
+  );
+  await crowdDialog
+    .getByRole("checkbox", { name: "I’m at this venue now" })
+    .check();
+  await crowdDialog
+    .getByRole("button", { name: "Not too busy", exact: true })
+    .click();
+  await crowdDialog
+    .getByText("Report shared. Thank you.", { exact: true })
+    .waitFor();
+  await crowdDialog.getByText(/Based on 1 recent visitor report/).waitFor();
+  await one.page.getByRole("button", { name: "Close venue details" }).click();
+  assert.match(
+    await one.page.locator(".venue-card").first().innerText(),
+    /Visitor report/,
+  );
+  failReports = true;
+  await one.page
+    .getByRole("button", { name: "View Store Street Espresso", exact: true })
+    .click();
+  await one.page
+    .getByRole("checkbox", { name: "I’m at this venue now" })
+    .check();
+  await one.page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Busy", exact: true })
+    .click();
+  await one.page
+    .getByRole("alert")
+    .filter({ hasText: "Please wait a minute" })
+    .waitFor();
+  await one.page.getByRole("button", { name: "Close venue details" }).click();
+  failReports = false;
   await editArea(one.page, "Soho", "Fitzrovia");
   assert.ok(
     (
@@ -271,7 +344,7 @@ try {
   assert.deepEqual(errors, []);
   assert.deepEqual(forbidden, []);
   console.log(
-    "PASS (local mocked API only): anonymous browser persistence, new-account upload, existing-account restore on another device, background sync, account separation, sign-out retention and offline-write retry. No Supabase project was contacted.",
+    "PASS (local mocked API only): anonymous browser persistence, new-account upload, existing-account restore on another device, background sync, account separation, sign-out retention offline-write retry, authenticated visitor reports, public summaries and report error handling. No Supabase project was contacted.",
   );
 } finally {
   await browser.close();
